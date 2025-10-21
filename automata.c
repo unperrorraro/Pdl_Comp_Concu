@@ -3,6 +3,7 @@
 #include <string.h>
 #include <ctype.h>
 #include "parser.h"
+#include <math.h>
 
 #define ERR_FLOAT -2
 #define ERR_INT -3
@@ -108,8 +109,8 @@ int tipo_pal(char* palabra){
 /**Devuelve int según el tipo de valor y su valor en valor_res (ENUM)
  * Si hay un error en los posibles tipos de valor, devuelve -1
 */
-int tipo_valor(double* exit_v,char* palabra){
-    int i=0; double valor=0; int dec=1;
+int tipo_valor(float* exit_v,char* palabra){
+    int i=0; float valor=0; int dec=0;
     if(isdigit(palabra[i])){//Si empieza por número debe de ser int o real    
         valor=_valor(palabra[i]);
         while(isdigit(palabra[++i])){//Mientras sea un número seguimos
@@ -127,10 +128,10 @@ int tipo_valor(double* exit_v,char* palabra){
             }    
             while(isdigit(palabra[++i])){
                 valor=valor*10+_valor(palabra[i]);
-                dec*=10;
+                dec ++;
             }
             if(palabra[i]=='\0'){
-                *exit_v=valor/dec;
+                *exit_v=valor/pow(10,dec);
                 return FLOAT;
             }
             else{
@@ -149,7 +150,8 @@ int tipo_valor(double* exit_v,char* palabra){
         }
         if(palabra[i]=='\0'){
             *exit_v=valor;
-            return ID;
+            return 
+                ;
         }
     }
     
