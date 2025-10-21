@@ -26,12 +26,12 @@ char* leer(FILE* fp) {
     }
 
     char car;
-    car=fgetc(fp);
+    car=getc(fp);
 
     if(car=='\''){/*Es comilla simple?*/
         cadena[0]='\'';
         longitud++;
-        car=fgetc(fp);
+        car=getc(fp);
         while(car!='\''){/*Entonces es cadena, buscamos comilla final*/
             if (longitud >= capacidad - 1) {
             capacidad ++;
@@ -46,7 +46,7 @@ char* leer(FILE* fp) {
         car=getc(fp);
         }
     }    
-
+else{
     while (!isspace(car)) {
         if (longitud >= capacidad - 1) {
             capacidad ++;
@@ -60,7 +60,7 @@ char* leer(FILE* fp) {
         cadena[longitud++] = car;
         car=getc(fp);
     }
-    
+}
     cadena[longitud] = '\0';
     
     if(cadena[0]!='\0'){//Si la cadena no está vacía
