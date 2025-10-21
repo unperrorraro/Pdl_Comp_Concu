@@ -7,6 +7,11 @@
 #define ERR_FLOAT -2
 #define ERR_INT -3
 
+int _valor(char c){
+    return c-48;
+}
+
+
 char* palreserv[] = {
     "!","!=", "(", ")", "+", "++", ",", ";", "=", "==", 
     "boolean", "do", "float", "function", "if", "int", 
@@ -99,9 +104,6 @@ int tipo_pal(char* palabra){
     }
 }
 
-int _valor(char c){
-    return c-48;
-}
 
 /**Devuelve int según el tipo de valor y su valor en valor_res (ENUM)
  * Si hay un error en los posibles tipos de valor, devuelve -1
