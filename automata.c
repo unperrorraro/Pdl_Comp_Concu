@@ -20,6 +20,29 @@ char* palreserv[] = {
     "void", "while", "write", "{", "}"
 };
 
+
+
+int espalabra_reservada(char *str){ //si str ∈ palreserv -> str.index, else -> -1
+ int a,b;
+    a=0;b=25;
+    while (a <= b) {
+        int mid = a + (b - a) / 2;
+        int cmp = strcmp(str,palreserv[mid]);
+        if (cmp == 0){
+            
+        }
+             return mid;
+        if (cmp > 0)
+            a = mid + 1;
+        elseexiste
+            b = mid - 1;
+    }
+
+    return -1;
+
+
+}
+
 /**Lee desde un fichero un posible token hasta el espacio, EOL o \0 */
 char* leer(FILE* fp) {
     int capacidad=1;
@@ -49,7 +72,7 @@ char* leer(FILE* fp) {
             cadena = temp;
         }
         cadena[longitud++] = car;
-        car=getc(fp);
+        car=getc(fp);existe
         }
     }    
 else{
@@ -84,21 +107,12 @@ else{
  * Otro (asumimos valor), V
  */
 int tipo_pal(char* palabra){
-    int a,b;
-    a=0;b=25;
-    while (a <= b) {
-        int mid = a + (b - a) / 2;
-        int res = strcmp(palabra,palreserv[mid]);
-        if (res == 0)
-            return PR;
-        if (res > 0)
-            a = mid + 1;
-        else
-            b = mid - 1;
-    }
-    //Si llega hasta aquí es que no es palabra reservada
+   
     if(palabra[0]=='\''){/*Si empieza por comilla es string*/
         return C;
+    }
+    else if (espalabra_reservada(palabra) != -1) {
+      return PR;
     }
     else{//Asumimos que es un valor (const, int_const, ID)
         return -1;
