@@ -14,12 +14,8 @@ int _valor(char c){
 
 
 char* palreserv[] = {
-    "!","!=", "(", ")", "+", "++", ",", ";", "=", "==", 
-    "boolean", "do", "float", "function", "if", "int", 
-    "let", "read", "return", "return", "string", 
-    "void", "while", "write", "{", "}"
-};
-
+    "!", "(", ")", "+", "++", ",", ";", "=", "==", 
+ "boolean","do","float","function","if","int","let", "read", "return", "return", "string","void", "while", "write", "{", "}","!="};
 
 
 int espalabra_reservada(char *str){ //si str ∈ palreserv -> str.index, else -> -1
