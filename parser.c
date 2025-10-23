@@ -3,18 +3,6 @@
 #include <stdlib.h>
 #include"parser.h"
 
-typedef union atributo{
-    char* cadena;
-    double valor;
-}atributo;
-
-
-typedef struct token{
-    char* cod;
-    atributo atrib;
-}token;
-
-enum opc_form {INT,FLOAT,ID,C,PR}; //Valor, Cadena, Palabra reservada
 
 /**Devuelve un string en formato token tipo:
  * <Código,Atributo>
