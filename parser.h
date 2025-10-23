@@ -8,5 +8,5 @@ typedef struct token{
     char* cod;
     atributo atrib;
 }token;
-enum opcform {INT,FLOAT,ID,C,PR};
+enum opcform {INT,FLOAT,ID,C,PR,VOID};
 char* formatear_token(token* t,int opc);

@@ -1,5 +1,5 @@
 let string texto;
-function void pideTexto  
+function void pideTexto/*Esto es un comentario*/  
                   (void)
 {
 	write 'Introduce un texto';

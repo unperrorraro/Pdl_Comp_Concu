@@ -5,10 +5,10 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "(gdb) Attach",
+            "name": "(gdb) Launch",
             "type": "cppdbg",
-            "request": "attach",
-            "program": "${workspaceFolder}/parser.c",
+            "request": "launch",
+            "program": "/home/andre/PDL/estados.c",
             "MIMode": "gdb",
             "setupCommands": [
                 {

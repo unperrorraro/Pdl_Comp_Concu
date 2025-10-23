@@ -14,6 +14,41 @@ char* palreserv[] = {
     "void", "while", "write", "{", "}"
 };
 
+
+char* trat_comentario(FILE* fp){/*kjnkjdsdbfkjadbdfkajsn***************** */
+    int capacidad=5;
+    char* cadena = malloc(capacidad);
+    if(!cadena){
+        fprintf(stderr,"Error al asignar cadena (malloc)");
+        return "ERR";
+    }
+    cadena[0]='/';
+    cadena[1]='*';
+    char car;
+    while(1){
+        car=getc(fp);
+        if(car=='*'){
+            char car_temp = getc(fp);
+            if(car_temp=='/'){
+                cadena[capacidad-2]=car;
+                cadena[capacidad-1]=car_temp;
+                return cadena;
+            }
+        }
+        capacidad++;
+        char* temp = realloc(cadena,capacidad);
+        if(!temp){
+            free(cadena);
+            return "ERR";
+        }
+        cadena=temp;
+        cadena[capacidad-3]=car;
+    }
+
+}
+
+
+
 /**Lee desde un fichero un posible token hasta el espacio, EOL o \0 */
 char* leer(FILE* fp) {
     int capacidad=1;
@@ -28,26 +63,8 @@ char* leer(FILE* fp) {
     char car;
     car=fgetc(fp);
 
-    if(car=='\''){/*Es comilla simple?*/
-        cadena[0]='\'';
-        longitud++;
-        car=fgetc(fp);
-        while(car!='\''){/*Entonces es cadena, buscamos comilla final*/
-            if (longitud >= capacidad - 1) {
-            capacidad ++;
-            char* temp = realloc(cadena, capacidad);
-            if (!temp) {
-                free(cadena);
-                return "ERR";
-            }
-            cadena = temp;
-        }
-        cadena[longitud++] = car;
-        car=getc(fp);
-        }
-    }    
 
-    while (!isspace(car)) {
+    while (!isspace(car) && car!='/') {
         if (longitud >= capacidad - 1) {
             capacidad ++;
             char* temp = realloc(cadena, capacidad);
@@ -60,7 +77,7 @@ char* leer(FILE* fp) {
         cadena[longitud++] = car;
         car=getc(fp);
     }
-    
+    ungetc(car,fp);
     cadena[longitud] = '\0';
     
     if(cadena[0]!='\0'){//Si la cadena no está vacía
