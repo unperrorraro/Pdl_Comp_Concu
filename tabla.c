@@ -1,4 +1,5 @@
 #include "tabla.h"
+#include <stdio.h>
 #include <string.h>
 
 
@@ -334,12 +335,15 @@ void formatear_tabla2(tabla *T) {
         );
 
         // Imprimir tabla local de funciones
-        if (s->tipo == FUNCT && s->puntero_tabla) {
+       
+    }
+     for (i = 0; i < T->tamano; i++) {
+        s = T->simbolos[i];
+
+            if (s->tipo == FUNCT && s->puntero_tabla) {
             printf("\n  Tabla local de %s:\n", s->lexema);
             formatear_tabla2(s->puntero_tabla);
-        }
-    }
-
+        }}
     printf("\n");
 }
 
@@ -368,9 +372,12 @@ tabla* procesar_tokens(token* test_tokens, int num_tokens){
     while (i < num_tokens) {
         
         // Detectar función
-        if (test_tokens[i].type == TYPEINT && test_tokens[i].id.palabra_Res == FUNCT) {
+        if (es_token_pr(&test_tokens[i]) && 
+            test_tokens[i].id.palabra_Res == FUNCT) {
             i++; // Saltar FUNCT
             
+
+
             // Obtener tipo de retorno
             tk_type = test_tokens[i];
             i++; // Saltar tipo
@@ -394,7 +401,8 @@ tabla* procesar_tokens(token* test_tokens, int num_tokens){
             num_param = 0;
             tipos_parametros = NULL;
             
-            while (test_tokens[i].id.palabra_Res != PARFIN) {
+            while (!(es_token_pr(&test_tokens[i]) && 
+                     test_tokens[i].id.palabra_Res == PARFIN)) {
                 if (test_tokens[i].id.palabra_Res == INT_T || 
                     test_tokens[i].id.palabra_Res == FLOAT_T ||
                     test_tokens[i].id.palabra_Res == BOOL ||
@@ -433,8 +441,10 @@ tabla* procesar_tokens(token* test_tokens, int num_tokens){
             i++;
             
             // Procesar cuerpo de la función
-            while (test_tokens[i].id.palabra_Res != COMFIN) {
-                if (test_tokens[i].id.palabra_Res == LET) {
+            while (!(es_token_pr(&test_tokens[i]) && 
+                     test_tokens[i].id.palabra_Res == COMFIN)) {
+                if (es_token_pr(&test_tokens[i]) && 
+                    test_tokens[i].id.palabra_Res == LET) {
                     i++; // Saltar LET
                     
                     tk_type = test_tokens[i];
@@ -446,7 +456,8 @@ tabla* procesar_tokens(token* test_tokens, int num_tokens){
                     add_var(pila_tabla[pila_tabla_top], tk_id, tk_type);
                     
                     // Saltar PCOMA
-                    if (test_tokens[i].id.palabra_Res == PCOMA) {
+                    if (es_token_pr(&test_tokens[i]) && 
+                        test_tokens[i].id.palabra_Res == PCOMA) {
                         i++;
                     }
                 } else {
@@ -460,7 +471,8 @@ tabla* procesar_tokens(token* test_tokens, int num_tokens){
             
         }
         // Detectar variable global
-        else if (test_tokens[i].type == TYPEINT && test_tokens[i].id.palabra_Res == LET) {
+        else if (es_token_pr(&test_tokens[i]) && 
+                 test_tokens[i].id.palabra_Res == LET) {
             i++; // Saltar LET
             
             tk_type = test_tokens[i];
@@ -472,7 +484,8 @@ tabla* procesar_tokens(token* test_tokens, int num_tokens){
             add_var(pila_tabla[pila_tabla_top], tk_id, tk_type);
             
             // Saltar PCOMA
-            if (test_tokens[i].id.palabra_Res == PCOMA) {
+            if (es_token_pr(&test_tokens[i]) && 
+                test_tokens[i].id.palabra_Res == PCOMA) {
                 i++;
             }
         }
@@ -484,7 +497,7 @@ tabla* procesar_tokens(token* test_tokens, int num_tokens){
     return global;
 }
 
-int main(){
+/*int main(){
     token test_tokens[] = {
         // Variables globales
         // let int contador;
@@ -721,4 +734,27 @@ int main(){
     printf("Tabla de símbolos generada en 'tablas.txt'\n");
     
     return 0;
+}*/
+
+int main(int argc, char const *argv[]){
+
+       if(argc!=3){
+        fprintf(stderr,"USAGE: $%s [IN_FILE] [OUT_FILE]\n",argv[0]);
+        exit(-1);
+    }
+
+    FILE* fp=fopen(argv[1],"r");
+    if(!fp){
+        fprintf(stderr,"Error al abrir FILE:%s\n",argv[1]);
+        exit(-1);   
+    }
+
+    tokenptr* toks = procesar_fichero(fp);
+
+    fclose(fp);
+
+   tabla* tab =procesar_tokens(toks->ptr,toks->size);
+
+   formatear_tabla2(tab);
+    
 }

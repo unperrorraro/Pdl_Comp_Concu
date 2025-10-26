@@ -24,7 +24,12 @@ typedef struct token{
     atributo atrib;
 }token;
 
+typedef struct tokenptr{
+    token* ptr;
+    int size;
+}tokenptr;
+
 
 
 int isId_tok(token T);
-char* formatear_token(token t);
+char* formatear_token(token* t,int opc);
