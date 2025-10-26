@@ -31,12 +31,6 @@ void manejar_error_lexico(LexicalErrorCode codigo, int linea, const char* lexema
             mensaje = "Error léxico desconocido";
     }
     
-    // Mostrar error y terminar
-    fprintf(stderr, "ERROR LÉXICO (Línea %d): %s\n", linea, mensaje);
-    if(lexema) {
-        fprintf(stderr, "Texto problemático: '%s'\n", lexema);
-    }
-    
+    fprintf(stderr, "ERROR (Línea %d): %s - '%s'\n", linea, mensaje, lexema);
     exit(EXIT_FAILURE);
 }
-
