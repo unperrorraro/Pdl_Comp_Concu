@@ -1,33 +1,45 @@
+
 #include "parser.h"
-#include <stdio.h>
 #include <stdlib.h>
-typedef struct simbolo func, var;
+#include <stdio.h>
+#include <string.h>
+
+
+struct simbolo;
 
 typedef struct tabla {
 
-  chat *nombre;
-  simbolo *simbolos;
-  int tamaño;
+  char *nombre;
+  struct simbolo **simbolos;
+  struct simbolo **hash_symbols;
+  int tamano;
+  int* hash_ptr;
+  int tamano_hash;
 } tabla;
 
-struct simbolo {
+
+typedef struct simbolo {
 
   char *lexema;
-  int tipo;
-:
+  pal_res tipo;
+
   int num_param;
-  int *tipo_param;
-  int *modo_paso;
-  int tipo_dev;
+  pal_res *tipo_param;
+
+  pal_res tipo_dev;
   tabla *puntero_tabla;
+  struct simbolo *siguiente;
 
-  simbolo *siguiente;
-};
+}simbolo;
 
-int add_var(tabla *T, token tok);
+int insertarOrdenado(int **arr, int *size, int valor) ;
+int estaEnArray(int *arr, int size, int valor);
 
-/* TODO:  int add_funtion(tabla* T,token tok);*/
 
 tabla *create_table(char* nom);
+simbolo*  add_var(tabla *T,  token Id,token var);
+simbolo*  add_func(tabla *T, token Id, token var) ;
 
-FILE *tabla_archivo(tabla T);
+void formatear_tabla2(tabla *T);
+
+tabla* procesar_tokens(token* test_tokens, int num_tokens);
