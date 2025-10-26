@@ -39,6 +39,4 @@ void manejar_error_lexico(LexicalErrorCode codigo, int linea, const char* lexema
     
     exit(EXIT_FAILURE);
 }
-    free(gestor->errores);
-    free(gestor);
-}
+
