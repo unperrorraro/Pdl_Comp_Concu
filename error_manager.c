@@ -27,6 +27,9 @@ void manejar_error_lexico(LexicalErrorCode codigo, int linea, const char* lexema
         case ERR_COMMENT_UNCLOSED:
             mensaje = "Comentario no cerrado correctamente";
             break;
+        case ERR_MEMORY:
+            mensaje = "Error de memoria: no se pudo asignar memoria";
+            break;
         default:
             mensaje = "Error léxico desconocido";
     }
