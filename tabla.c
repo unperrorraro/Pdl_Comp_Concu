@@ -738,8 +738,8 @@ tabla* procesar_tokens(token* test_tokens, int num_tokens){
 
 int main(int argc, char const *argv[]){
 
-       if(argc!=3){
-        fprintf(stderr,"USAGE: $%s [IN_FILE] [OUT_FILE]\n",argv[0]);
+       if(argc!=2){
+        fprintf(stderr,"USAGE: $%s [IN_FILE]\n",argv[0]);
         exit(-1);
     }
 
@@ -754,6 +754,8 @@ int main(int argc, char const *argv[]){
     fclose(fp);
 
    tabla* tab =procesar_tokens(toks->ptr,toks->size);
+
+   printf("-----------------------TABLAS-------------------\n\n\n");
 
    formatear_tabla2(tab);
     

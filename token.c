@@ -1,4 +1,5 @@
-#include"token.h"
+
+#include "estados.h"
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -13,7 +14,7 @@ enum opc_form {INT,FLOAT,ID,C,PR}; //Valor, Cadena, Palabra reservada
  * 
  * IMPORTANTE: ESTA FUNCIÓN DEVUELVE MEMORIA ASIGNADA, LIBERAR TRAS USAR. 
  */
-char* formatear_token(token* t,int opc){
+char* formatear_token(token* t){
 
 
 
@@ -45,15 +46,37 @@ char* formatear_token(token* t,int opc){
     "comfin"
 };
 
-
-
-
-
-    char* resultado =NULL;
+  char* resultado =NULL;
     int size;
-    switch (opc)
-    {
-    case INT:
+
+if (es_token_pr(t)) {
+
+       size = snprintf(NULL, 0, "<%s,->", codigos_tokens[t->id.palabra_Res]) + 1;
+        resultado = malloc(size);
+        if(resultado==NULL){
+            return NULL;
+        }
+        snprintf(resultado,size,"<%s,->",codigos_tokens[t->id.palabra_Res]);
+        return resultado;
+        
+
+}
+else if (es_token_id(t)) {
+
+    size=snprintf(NULL, 0, "<%s,%d>", t->id.cadena,(int)t->atrib.valor) + 1;
+        resultado=malloc(size);
+        if(resultado==NULL){
+            return NULL;
+        }
+        snprintf(resultado,size,"<%s,%d>",t->id.cadena,(int)t->atrib.valor);
+        return resultado;
+
+}
+else if (es_token_literal(t)) {
+
+     switch (t->id.palabra_Res)
+     {
+      case INT_T:
         size = snprintf(NULL, 0, "<%s,%d>", codigos_tokens[t->id.palabra_Res], (int)t->atrib.valor) + 1;
         resultado = malloc(size);
         if(resultado == NULL){
@@ -63,7 +86,7 @@ char* formatear_token(token* t,int opc){
         return resultado;
         break;
 
-    case FLOAT:
+    case FLOAT_T:
         size=snprintf(NULL, 0, "<%s,%g>", codigos_tokens[t->id.palabra_Res], t->atrib.valor) + 1;
         resultado=malloc(size);
         if(resultado==NULL){
@@ -72,18 +95,8 @@ char* formatear_token(token* t,int opc){
         snprintf(resultado,size,"<%s,%g>",codigos_tokens[t->id.palabra_Res],t->atrib.valor);
         return resultado;
         break;
-    
-    case ID:
-        size=snprintf(NULL, 0, "<%s,%d>", t->id.cadena,(int)t->atrib.valor) + 1;
-        resultado=malloc(size);
-        if(resultado==NULL){
-            return NULL;
-        }
-        snprintf(resultado,size,"<%s,%d>",t->id.cadena,(int)t->atrib.valor);
-        return resultado;
-        break;
 
-    case C:
+    case STR_T:
         size = snprintf(NULL, 0, "<%s,%s>", codigos_tokens[t->id.palabra_Res], t->atrib.cadena) + 1;
         resultado = malloc(size);
         if (resultado == NULL) {
@@ -93,18 +106,18 @@ char* formatear_token(token* t,int opc){
         return resultado;
         break;
 
-    case PR:
-        size = snprintf(NULL, 0, "<%s,->", codigos_tokens[t->id.palabra_Res]) + 1;
-        resultado = malloc(size);
-        if(resultado==NULL){
-            return NULL;
-        }
-        snprintf(resultado,size,"<%s,->",codigos_tokens[t->id.palabra_Res]);
-        return resultado;
-        break;
-    }
-    return NULL;
+   default:
+
+   return NULL;
+   break;
 }
+}
+}
+
+
+  
+
+
 
 
 /*int main(int argc, char const *argv[])

@@ -1,5 +1,6 @@
 #include "estados.h"
 #include "error_manager.h"
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #define OK 0
@@ -192,9 +193,10 @@ int start(FILE* fp, tokenptr* tokp){
     free(single_char);
     
     if(pr_idx > -1){
-        printf("P.R: %c\n", c);
+        //printf("P.R: %c\n", c);
         token t = crear_token_pr((pal_res)pr_idx);
         add_token(tokp, t);
+        printf("%s\n", formatear_token(&t));
         return OK;
     }
    
@@ -378,90 +380,106 @@ int e_8(FILE* fp, tokenptr* tokp){
 }
 
 int e_11(tokenptr* tokp){
-    printf("int: %d\n", valor);
+   // printf("int: %d\n", valor);
     token t = crear_token_int(valor);
     add_token(tokp, t);
+    printf("%s", formatear_token(&t));
+
     return OK;
 }
 
 int e_12(tokenptr* tokp){
     valorf = (float)valor / decim;
-    printf("float: %g\n", valorf);
+   // printf("float: %g\n", valorf);
     token t = crear_token_float(valorf);
     add_token(tokp, t);
+    printf("%s", formatear_token(&t));
+
     return OK;
 }
 
 int e_13(tokenptr* tokp){
     cadena[cad_long] = '\0';
-    printf("string: %s\n", cadena);
+   // printf("string: %s\n", cadena);
     token t = crear_token_string(cadena);
     add_token(tokp, t);
+    printf("%s", formatear_token(&t));
     free(cadena);
     cadena = NULL;
     return OK;
 }
 
 int e_14(tokenptr* tokp){
-    printf("PR: %s\n", cadena);
+   // printf("PR: %s\n", cadena);
     int pr_index = es_pal_reserv(cadena);
     if(pr_index >= 0) {
         token t = crear_token_pr((pal_res)pr_index);
         add_token(tokp, t);
+         printf("%s\n", formatear_token(&t));
     }
+   
     free(cadena);
     cadena = NULL;
     return OK;
 }
 
 int e_14_id(tokenptr* tokp){
-    printf("ID: %s con valor:%d\n", cadena, hash_ID);
+   // printf("ID: %s con valor:%d\n", cadena, hash_ID);
     token t = crear_token_id(cadena, hash_ID);
     add_token(tokp, t);
+     printf("%s\n", formatear_token(&t));
     free(cadena);
     cadena = NULL;
     return OK;
 }
 
 int e_15(tokenptr* tokp){
-    printf("PR: !\n");
+ //   printf("PR: !\n");
     token t = crear_token_pr(NOT_T);
     add_token(tokp, t);
+     printf("%s\n", formatear_token(&t));
     return OK;
 }
 
 int e_16(tokenptr* tokp){
-    printf("PR: !=\n");
+   // printf("PR: !=\n");
     token t = crear_token_pr(COMPEQ);
     add_token(tokp, t);
+     printf("%s\n", formatear_token(&t));
     return OK;
 }
 
 int e_17(tokenptr* tokp){
-    printf("PR: +\n");
+  //  printf("PR: +\n");
     token t = crear_token_pr(SUM);
     add_token(tokp, t);
+     printf("%s\n", formatear_token(&t));
     return OK;
 }
 
 int e_18(tokenptr* tokp){
-    printf("PR: ++\n");
+   // printf("PR: ++\n");
     token t = crear_token_pr(AUTINCR);
     add_token(tokp, t);
+     printf("%s\n", formatear_token(&t));
     return OK;
 }
 
 int e_19(tokenptr* tokp){
-    printf("PR: =\n");
+  //  printf("PR: =\n");
     token t = crear_token_pr(EQ);
     add_token(tokp, t);
+     printf("%s\n", formatear_token(&t));
     return OK;
 }
 
 int e_20(tokenptr* tokp){
-    printf("PR: ==\n");
+  //  printf("PR: ==\n");
     token t = crear_token_pr(COMPEQ);
     add_token(tokp, t);
+     printf("%s\n", formatear_token(&t));
+
+     
     return OK;
 }
 

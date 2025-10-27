@@ -32,4 +32,4 @@ typedef struct tokenptr{
 
 
 int isId_tok(token T);
-char* formatear_token(token* t,int opc);
+char* formatear_token(token* t);
