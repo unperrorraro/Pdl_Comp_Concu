@@ -8,7 +8,8 @@ typedef enum {
     ERR_UNKNOWN_TOKEN,        // "#", "$"
     ERR_STRING_UNCLOSED,      // 'hola
     ERR_CHAR_INVALID,         // Carácter raro
-    ERR_COMMENT_UNCLOSED      // /* sin cerrar
+    ERR_COMMENT_UNCLOSED,      // /* sin cerrar
+    ERR_MEMORY                  // Error de memoria 
 } LexicalErrorCode;
 
 
