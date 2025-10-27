@@ -1,0 +1,2 @@
+/* Error: Carácter no válido */
+let int x $;

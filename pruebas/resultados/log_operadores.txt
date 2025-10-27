@@ -1,0 +1,122 @@
+Comentario leído
+<let,->
+<int,->
+<a,97>
+<pcoma,->
+<let,->
+<int,->
+<b,98>
+<pcoma,->
+<let,->
+<bool,->
+<resultado,56571>
+<pcoma,->
+Comentario leído
+<a,97>
+<eq,->
+<int,10><pcoma,->
+Comentario leído
+<b,98>
+<eq,->
+<a,97>
+<sum,->
+<int,5><pcoma,->
+Comentario leído
+<a,97>
+<sum,->
+<sum,->
+<pcoma,->
+Comentario leído
+<resultado,56571>
+<eq,->
+<a,97>
+<eq,->
+<eq,->
+<b,98>
+<pcoma,->
+Comentario leído
+<resultado,56571>
+<eq,->
+<a,97>
+<not,->
+<eq,->
+<b,98>
+<pcoma,->
+Comentario leído
+<resultado,56571>
+<eq,->
+<not,->
+<resultado,56571>
+<pcoma,->
+Comentario leído
+<a,97>
+<eq,->
+<parini,->
+<int,5><sum,->
+<int,3><parfin,->
+<pcoma,->
+Comentario leído
+<funct,->
+<vd,->
+<test,1678>
+<parini,->
+<parfin,->
+<comini,->
+<let,->
+<int,->
+<x,120>
+<pcoma,->
+<comfin,->
+Comentario leído
+<funct,->
+<int,->
+<suma,1703>
+<parini,->
+<int,->
+<x,120>
+<coma,->
+<int,->
+<y,121>
+<coma,->
+<int,->
+<z,122>
+<parfin,->
+<comini,->
+<ret,->
+<x,120>
+<pcoma,->
+<comfin,->
+Comentario leído
+<a,97>
+<eq,->
+<int,1><pcoma,->
+<b,98>
+<eq,->
+<int,2><pcoma,->
+
+=== Total de tokens: 90 ===
+-----------------------TABLAS-------------------
+
+
+Lexema     Tipo       NúmParám TipoParam            TipoDev              Etiq       siguiente 
+-----------------------------------------------------------------------------------------------------------
+a          entero     0                               vd                              NULL      
+b          entero     0                               vd                              NULL      
+resultado  otro       0                               vd                              NULL      
+test       función   0                               vd                   Et4_test   NULL      
+suma       función   3          entero,entero,entero int                  Et5_suma   NULL      
+
+  Tabla local de test:
+Lexema     Tipo       NúmParám TipoParam            TipoDev              Etiq       siguiente 
+-----------------------------------------------------------------------------------------------------------
+x          entero     0                               vd                              NULL      
+
+
+  Tabla local de suma:
+Lexema     Tipo       NúmParám TipoParam            TipoDev              Etiq       siguiente 
+-----------------------------------------------------------------------------------------------------------
+x          entero     0                               vd                              NULL      
+y          entero     0                               vd                              NULL      
+z          entero     0                               vd                              NULL      
+
+

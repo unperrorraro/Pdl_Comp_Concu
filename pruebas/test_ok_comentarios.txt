@@ -1,0 +1,17 @@
+/* Comentario simple */
+
+let int x;
+
+/* 
+   Comentario
+   multilínea
+   con varias líneas
+*/
+
+x = 5;
+
+/* Comentario con * asteriscos * dentro */
+
+/* Comentario /* anidado (aunque no debería soportarse) */
+
+x = x + 1;

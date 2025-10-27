@@ -1,0 +1,35 @@
+Comentario leído
+<let,->
+<str,->
+<msg1,1587>
+<pcoma,->
+<let,->
+<str,->
+<msg2,1588>
+<pcoma,->
+<let,->
+<str,->
+<msg3,1589>
+<pcoma,->
+<msg1,1587>
+<eq,->
+(null)<pcoma,->
+<msg2,1588>
+<eq,->
+(null)<pcoma,->
+<msg3,1589>
+<eq,->
+(null)<pcoma,->
+<wr,->
+(null)<pcoma,->
+
+=== Total de tokens: 27 ===
+-----------------------TABLAS-------------------
+
+
+Lexema     Tipo       NúmParám TipoParam            TipoDev              Etiq       siguiente 
+-----------------------------------------------------------------------------------------------------------
+msg1       cadena     0                               vd                              NULL      
+msg2       cadena     0                               vd                              NULL      
+msg3       cadena     0                               vd                              NULL      
+

@@ -1,0 +1,9 @@
+ERROR (Línea 4): Cadena no cerrada: falta comilla de cierre - ''Hola mundo sin cerrar comilla;
+'
+Comentario leído
+<let,->
+<str,->
+<mensaje,13589>
+<pcoma,->
+<mensaje,13589>
+<eq,->

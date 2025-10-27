@@ -1,0 +1,18 @@
+Comentario leído
+<let,->
+<int,->
+<x,120>
+<pcoma,->
+<x,120>
+<eq,->
+<int,123><abc,683>
+<pcoma,->
+
+=== Total de tokens: 9 ===
+-----------------------TABLAS-------------------
+
+
+Lexema     Tipo       NúmParám TipoParam            TipoDev              Etiq       siguiente 
+-----------------------------------------------------------------------------------------------------------
+x          entero     0                               vd                              NULL      
+

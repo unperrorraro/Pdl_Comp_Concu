@@ -1,0 +1,3 @@
+/* Error: Cadena no cerrada */
+let string mensaje;
+mensaje = 'Hola mundo sin cerrar comilla;

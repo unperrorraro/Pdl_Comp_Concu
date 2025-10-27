@@ -1,0 +1,7 @@
+/* Este archivo contiene varios errores para verificar 
+   que el programa se detiene en el primero */
+
+let int x;
+x = 123.;  /* Error: float mal formado - el programa debería detenerse aquí */
+let int y@;  /* Este error no debería alcanzarse */
+x = 456abc;  /* Este error tampoco */

@@ -1,0 +1,24 @@
+<let,->
+<int,->
+<x,120>
+<pcoma,->
+<let,->
+<float,->
+<y,121>
+<pcoma,->
+<x,120>
+<eq,->
+<int,5><pcoma,->
+<y,121>
+<eq,->
+<float,3.14><pcoma,->
+
+=== Total de tokens: 16 ===
+-----------------------TABLAS-------------------
+
+
+Lexema     Tipo       NúmParám TipoParam            TipoDev              Etiq       siguiente 
+-----------------------------------------------------------------------------------------------------------
+x          entero     0                               vd                              NULL      
+y          real       0                               vd                              NULL      
+

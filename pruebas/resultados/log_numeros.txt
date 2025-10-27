@@ -1,0 +1,68 @@
+Comentario leído
+<let,->
+<int,->
+<entero1,13375>
+<pcoma,->
+<let,->
+<int,->
+<entero2,13376>
+<pcoma,->
+<let,->
+<int,->
+<entero3,13377>
+<pcoma,->
+<let,->
+<float,->
+<decimal1,25637>
+<pcoma,->
+<let,->
+<float,->
+<decimal2,25638>
+<pcoma,->
+<let,->
+<float,->
+<decimal3,25639>
+<pcoma,->
+Comentario leído
+<entero1,13375>
+<eq,->
+<int,-><pcoma,->
+<entero2,13376>
+<eq,->
+<int,123><pcoma,->
+<entero3,13377>
+<eq,->
+<int,999999999><pcoma,->
+Comentario leído
+<decimal1,25637>
+<eq,->
+<float,-><pcoma,->
+<decimal2,25638>
+<eq,->
+<float,3.14159><pcoma,->
+<decimal3,25639>
+<eq,->
+<float,123.456><pcoma,->
+<decimal1,25637>
+<eq,->
+<float,0.1><pcoma,->
+<decimal2,25638>
+<eq,->
+<float,99.99><pcoma,->
+<decimal3,25639>
+<eq,->
+<float,1><pcoma,->
+
+=== Total de tokens: 60 ===
+-----------------------TABLAS-------------------
+
+
+Lexema     Tipo       NúmParám TipoParam            TipoDev              Etiq       siguiente 
+-----------------------------------------------------------------------------------------------------------
+entero1    entero     0                               vd                              NULL      
+entero2    entero     0                               vd                              NULL      
+entero3    entero     0                               vd                              NULL      
+decimal1   real       0                               vd                              NULL      
+decimal2   real       0                               vd                              NULL      
+decimal3   real       0                               vd                              NULL      
+

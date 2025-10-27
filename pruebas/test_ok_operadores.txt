@@ -1,0 +1,39 @@
+/* Prueba exhaustiva de operadores */
+let int a;
+let int b;
+let boolean resultado;
+
+/* Operador de asignación */
+a = 10;
+
+/* Operador de suma */
+b = a + 5;
+
+/* Operador de incremento */
+a++;
+
+/* Operador de comparación igual */
+resultado = a == b;
+
+/* Operador de comparación diferente */
+resultado = a != b;
+
+/* Operador NOT */
+resultado = !resultado;
+
+/* Paréntesis */
+a = (5 + 3);
+
+/* Llaves */
+function void test() {
+    let int x;
+}
+
+/* Coma */
+function int suma(int x, int y, int z) {
+    return x;
+}
+
+/* Punto y coma */
+a = 1;
+b = 2;

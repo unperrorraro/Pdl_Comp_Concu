@@ -1,0 +1,115 @@
+Comentario leído
+Comentario leído
+<let,->
+<int,->
+<variable,28125>
+<pcoma,->
+<let,->
+<int,->
+<nombre,6889>
+<pcoma,->
+<let,->
+<int,->
+<aux,742>
+<pcoma,->
+Comentario leído
+<let,->
+<int,->
+<Variable,24029>
+<pcoma,->
+<let,->
+<int,->
+<Nombre,5865>
+<pcoma,->
+<let,->
+<int,->
+<MiVariable,90333>
+<pcoma,->
+Comentario leído
+<let,->
+<int,->
+<_privado,26299>
+<pcoma,->
+<let,->
+<int,->
+<_temp,3182>
+<pcoma,->
+<let,->
+<int,->
+<__doble,12317>
+<pcoma,->
+Comentario leído
+<let,->
+<int,->
+<var1,1609>
+<pcoma,->
+<let,->
+<int,->
+<variable2,56300>
+<pcoma,->
+<let,->
+<int,->
+<aux123,6283>
+<pcoma,->
+Comentario leído
+<let,->
+<int,->
+<mi_variable_123,3486243>
+<pcoma,->
+<let,->
+<int,->
+<_mi_var,12788>
+<pcoma,->
+<let,->
+<int,->
+<MiVariable123,723011>
+<pcoma,->
+<let,->
+<int,->
+<camelCaseVariable,13067485>
+<pcoma,->
+<let,->
+<int,->
+<snake_case_variable,57686749>
+<pcoma,->
+<let,->
+<int,->
+<PascalCaseVariable,23815389>
+<pcoma,->
+Comentario leído
+<let,->
+<int,->
+<este_es_un_identificador_muy_largo_pero_valido,-405983669>
+<pcoma,->
+<let,->
+<int,->
+<variable_con_muchos_numeros_12345678,104854214>
+<pcoma,->
+
+=== Total de tokens: 80 ===
+-----------------------TABLAS-------------------
+
+
+Lexema     Tipo       NúmParám TipoParam            TipoDev              Etiq       siguiente 
+-----------------------------------------------------------------------------------------------------------
+variable   entero     0                               vd                              NULL      
+nombre     entero     0                               vd                              NULL      
+aux        entero     0                               vd                              NULL      
+Variable   entero     0                               vd                              NULL      
+Nombre     entero     0                               vd                              NULL      
+MiVariable entero     0                               vd                              NULL      
+_privado   entero     0                               vd                              NULL      
+_temp      entero     0                               vd                              NULL      
+__doble    entero     0                               vd                              NULL      
+var1       entero     0                               vd                              NULL      
+variable2  entero     0                               vd                              NULL      
+aux123     entero     0                               vd                              NULL      
+mi_variable_123 entero     0                               vd                              NULL      
+_mi_var    entero     0                               vd                              NULL      
+MiVariable123 entero     0                               vd                              NULL      
+camelCaseVariable entero     0                               vd                              NULL      
+snake_case_variable entero     0                               vd                              NULL      
+PascalCaseVariable entero     0                               vd                              NULL      
+este_es_un_identificador_muy_largo_pero_valido entero     0                               vd                              NULL      
+variable_con_muchos_numeros_12345678 entero     0                               vd                              NULL      
+

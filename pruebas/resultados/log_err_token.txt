@@ -1,0 +1,9 @@
+ERROR (Línea 3): Token no reconocido por el lenguaje - '#'
+Comentario leído
+<let,->
+<int,->
+<x,120>
+<pcoma,->
+<x,120>
+<eq,->
+<int,5>

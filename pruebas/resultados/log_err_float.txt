@@ -1,0 +1,8 @@
+ERROR (Línea 3): Número decimal mal formado: debe tener dígitos después del punto decimal - '123.'
+Comentario leído
+<let,->
+<float,->
+<x,120>
+<pcoma,->
+<x,120>
+<eq,->

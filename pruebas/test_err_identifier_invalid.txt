@@ -1,0 +1,2 @@
+/* Error: Identificador contiene caracteres no válidos */
+let int var@iable;

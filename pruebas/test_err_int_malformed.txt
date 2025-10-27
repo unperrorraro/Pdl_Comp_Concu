@@ -1,0 +1,3 @@
+/* Error: Número entero contiene caracteres no válidos */
+let int x;
+x = 123abc;

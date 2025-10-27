@@ -1,0 +1,3 @@
+/* Error: Token no reconocido */
+let int x;
+x = 5 # 3;

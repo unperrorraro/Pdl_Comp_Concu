@@ -1,0 +1,20 @@
+/* Prueba de números válidos */
+let int entero1;
+let int entero2;
+let int entero3;
+let float decimal1;
+let float decimal2;
+let float decimal3;
+
+/* Enteros */
+entero1 = 0;
+entero2 = 123;
+entero3 = 999999999;
+
+/* Decimales */
+decimal1 = 0.0;
+decimal2 = 3.14159;
+decimal3 = 123.456;
+decimal1 = 0.1;
+decimal2 = 99.99;
+decimal3 = 1.0;

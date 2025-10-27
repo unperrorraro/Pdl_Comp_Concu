@@ -1,0 +1,9 @@
+/* Prueba de cadenas válidas */
+let string msg1;
+let string msg2;
+let string msg3;
+
+msg1 = 'Hola mundo';
+msg2 = 'Cadena con espacios y números 123';
+msg3 = '';
+write 'Este es un mensaje directo';

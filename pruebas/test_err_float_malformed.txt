@@ -1,0 +1,3 @@
+/* Error: Número decimal mal formado - falta dígitos después del punto */
+let float x;
+x = 123.;

@@ -1,0 +1,33 @@
+/* Prueba de identificadores válidos */
+
+/* Empiezan con letra minúscula */
+let int variable;
+let int nombre;
+let int aux;
+
+/* Empiezan con letra mayúscula */
+let int Variable;
+let int Nombre;
+let int MiVariable;
+
+/* Empiezan con guion bajo */
+let int _privado;
+let int _temp;
+let int __doble;
+
+/* Con números */
+let int var1;
+let int variable2;
+let int aux123;
+
+/* Mixtos */
+let int mi_variable_123;
+let int _mi_var;
+let int MiVariable123;
+let int camelCaseVariable;
+let int snake_case_variable;
+let int PascalCaseVariable;
+
+/* Identificadores largos */
+let int este_es_un_identificador_muy_largo_pero_valido;
+let int variable_con_muchos_numeros_12345678;

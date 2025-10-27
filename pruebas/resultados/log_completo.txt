@@ -1,0 +1,250 @@
+Comentario leído
+<let,->
+<int,->
+<contador,26664>
+<pcoma,->
+<let,->
+<float,->
+<pi,329>
+<pcoma,->
+<let,->
+<str,->
+<mensaje,13589>
+<pcoma,->
+<let,->
+<bool,->
+<activo,6383>
+<pcoma,->
+<funct,->
+<int,->
+<suma,1703>
+<parini,->
+<int,->
+<a,97>
+<coma,->
+<int,->
+<b,98>
+<parfin,->
+<comini,->
+<let,->
+<int,->
+<resultado,56571>
+<pcoma,->
+<resultado,56571>
+<eq,->
+<a,97>
+<sum,->
+<b,98>
+<pcoma,->
+<ret,->
+<resultado,56571>
+<pcoma,->
+<comfin,->
+<funct,->
+<vd,->
+<imprimir,27424>
+<parini,->
+<str,->
+<texto,3487>
+<parfin,->
+<comini,->
+<wr,->
+<texto,3487>
+<pcoma,->
+<comfin,->
+<funct,->
+<float,->
+<calcular,25596>
+<parini,->
+<float,->
+<x,120>
+<coma,->
+<float,->
+<y,121>
+<parfin,->
+<comini,->
+<let,->
+<float,->
+<temp,1662>
+<pcoma,->
+<temp,1662>
+<eq,->
+<x,120>
+<sum,->
+<y,121>
+<pcoma,->
+<ret,->
+<temp,1662>
+<pcoma,->
+<comfin,->
+Comentario leído
+<contador,26664>
+<eq,->
+<int,-><pcoma,->
+<contador,26664>
+<sum,->
+<sum,->
+<pcoma,->
+<contador,26664>
+<eq,->
+<contador,26664>
+<sum,->
+<int,1><pcoma,->
+Comentario leído
+<if,->
+<parini,->
+<contador,26664>
+<eq,->
+<eq,->
+<int,10><parfin,->
+<comini,->
+<wr,->
+(null)<pcoma,->
+<comfin,->
+<if,->
+<parini,->
+<activo,6383>
+<not,->
+<eq,->
+<false,3171>
+<parfin,->
+<comini,->
+<wr,->
+(null)<pcoma,->
+<comfin,->
+Comentario leído
+<while,->
+<parini,->
+<contador,26664>
+<not,->
+<eq,->
+<int,100><parfin,->
+<comini,->
+<contador,26664>
+<sum,->
+<sum,->
+<pcoma,->
+<comfin,->
+Comentario leído
+<do,->
+<comini,->
+<rd,->
+<mensaje,13589>
+<pcoma,->
+<comfin,->
+<while,->
+<parini,->
+<mensaje,13589>
+<eq,->
+<eq,->
+(null)<parfin,->
+<pcoma,->
+Comentario leído
+<suma,1703>
+<parini,->
+<int,5><coma,->
+<int,3><parfin,->
+<pcoma,->
+<imprimir,27424>
+<parini,->
+(null)<parfin,->
+<pcoma,->
+<pi,329>
+<eq,->
+<float,3.14159><pcoma,->
+<calcular,25596>
+<parini,->
+<float,2.5><coma,->
+<float,3.7><parfin,->
+<pcoma,->
+Comentario leído
+<let,->
+<int,->
+<entero1,13375>
+<pcoma,->
+<let,->
+<int,->
+<entero2,13376>
+<pcoma,->
+<let,->
+<float,->
+<decimal1,25637>
+<pcoma,->
+<let,->
+<float,->
+<decimal2,25638>
+<pcoma,->
+<entero1,13375>
+<eq,->
+<int,123><pcoma,->
+<entero2,13376>
+<eq,->
+<int,999999><pcoma,->
+<decimal1,25637>
+<eq,->
+<float,0.5><pcoma,->
+<decimal2,25638>
+<eq,->
+<float,123.457><pcoma,->
+Comentario leído
+<let,->
+<int,->
+<_variable,52445>
+<pcoma,->
+<let,->
+<int,->
+<variable123,225347>
+<pcoma,->
+<let,->
+<int,->
+<var_con_guion_bajo,28813511>
+<pcoma,->
+<let,->
+<int,->
+<CamelCase,42759>
+<pcoma,->
+
+=== Total de tokens: 214 ===
+-----------------------TABLAS-------------------
+
+
+Lexema     Tipo       NúmParám TipoParam            TipoDev              Etiq       siguiente 
+-----------------------------------------------------------------------------------------------------------
+contador   entero     0                               vd                              NULL      
+pi         real       0                               vd                              NULL      
+mensaje    cadena     0                               vd                              NULL      
+activo     otro       0                               vd                              NULL      
+suma       función   2          entero,entero        int                  Et5_suma   NULL      
+imprimir   función   1          cadena               vd                   Et6_imprimir NULL      
+calcular   función   2          real,real            float                Et7_calcular NULL      
+entero1    entero     0                               vd                              NULL      
+entero2    entero     0                               vd                              NULL      
+decimal1   real       0                               vd                              NULL      
+decimal2   real       0                               vd                              NULL      
+_variable  entero     0                               vd                              NULL      
+variable123 entero     0                               vd                              NULL      
+var_con_guion_bajo entero     0                               vd                              NULL      
+CamelCase  entero     0                               vd                              NULL      
+
+  Tabla local de suma:
+Lexema     Tipo       NúmParám TipoParam            TipoDev              Etiq       siguiente 
+-----------------------------------------------------------------------------------------------------------
+a          entero     0                               vd                              NULL      
+b          entero     0                               vd                              NULL      
+resultado  entero     0                               vd                              NULL      
+
+
+  Tabla local de imprimir:
+Lexema     Tipo       NúmParám TipoParam            TipoDev              Etiq       siguiente 
+-----------------------------------------------------------------------------------------------------------
+texto      cadena     0                               vd                              NULL      
+
+
+  Tabla local de calcular:
+Lexema     Tipo       NúmParám TipoParam            TipoDev              Etiq       siguiente 
+-----------------------------------------------------------------------------------------------------------
+x          real       0                               vd                              NULL      
+y          real       0                               vd                              NULL      
+temp       real       0                               vd                              NULL      
+
+

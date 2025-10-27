@@ -1,0 +1,3 @@
+/* Este comentario nunca se cierra
+let int x;
+x = 5;
