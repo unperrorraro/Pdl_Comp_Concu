@@ -1,4 +1,5 @@
 #include "estados.h"
+#include "error_manager.c"
 #include <stdlib.h>
 #include <string.h>
 #define OK 0
@@ -12,6 +13,7 @@ float valorf;
 int cad_capacidad;
 int cad_long; 
 int hash_ID;
+int linea_actual = 1;  // Contador de líneas para errores
 
 const char* tokens[] = {
     [NOT_T]   = "!",
@@ -45,9 +47,7 @@ void aumentar_capacidad(char** string, int* capacidad){
     *capacidad += 64;
     char* temp = realloc(*string, *capacidad);
     if(!temp){
-        fprintf(stderr,"Error al asignar memoria a la cadena temp (realloc)\n");
-        free(*string);
-        exit(ERR);
+        manejar_error_lexico(ERR_MEMORY, linea_actual, *string);
     }
     *string = temp;
 }
@@ -79,8 +79,7 @@ token crear_token_id(char* str, int hash) {
     t.type = TYPESTR;
     t.id.cadena = strdup(str);
     if(!t.id.cadena) {
-        fprintf(stderr, "Error al duplicar cadena\n");
-        exit(ERR);
+        manejar_error_lexico(ERR_MEMORY, linea_actual, str);
     }
     t.atrib.valor = hash;
     return t;
@@ -108,8 +107,7 @@ token crear_token_string(char* str) {
     t.id.palabra_Res = STR_T;
     t.atrib.cadena = strdup(str);
     if(!t.atrib.cadena) {
-        fprintf(stderr, "Error al duplicar cadena\n");
-        exit(ERR);
+        manejar_error_lexico(ERR_MEMORY, linea_actual, str);
     }
     return t;
 }
@@ -157,8 +155,7 @@ int es_pal_reserv(char* cadena){
 void add_token(tokenptr* tokp, token t){
     token* temp = realloc(tokp->ptr, (tokp->size + 1) * sizeof(token));
     if(!temp){
-        perror("ERROR DE REALOC");
-        exit(ERR);
+        manejar_error_lexico(ERR_MEMORY, linea_actual, "añadir token");
     }
     tokp->ptr = temp;
     tokp->ptr[tokp->size] = t;
@@ -167,6 +164,10 @@ void add_token(tokenptr* tokp, token t){
 
 int start(FILE* fp, tokenptr* tokp){
     char c = getc(fp);
+    
+    // Contar líneas
+    if(c == '\n') linea_actual++;
+    
     if(isspace(c)){
         return OK;
     }
@@ -178,8 +179,7 @@ int start(FILE* fp, tokenptr* tokp){
         cad_capacidad = 64;
         cadena = malloc(cad_capacidad);
         if(!cadena) {
-            fprintf(stderr, "Error al asignar memoria\n");
-            exit(ERR);
+            manejar_error_lexico(ERR_MEMORY, linea_actual, "asignar cadena");
         }
         cadena[0] = c;
         cad_long = 1;
@@ -203,8 +203,7 @@ int start(FILE* fp, tokenptr* tokp){
             cad_capacidad = 64;
             cadena = malloc(cad_capacidad);
             if(!cadena) {
-                fprintf(stderr, "Error al asignar memoria\n");
-                exit(ERR);
+                manejar_error_lexico(ERR_MEMORY, linea_actual, "asignar cadena");
             }
             cadena[0] = c;
             cad_long = 1;
@@ -218,13 +217,17 @@ int start(FILE* fp, tokenptr* tokp){
         case '=':
             return e_8(fp, tokp);
         default:
-            fprintf(stderr, "Caracter no reconocido: %c\n", c);
+            // CARÁCTER DESCONOCIDO - ERROR
+            char lexema[2] = {c, '\0'};
+            manejar_error_lexico(ERR_UNKNOWN_TOKEN, linea_actual, lexema);
             return ERR;
     }
 }
 
 int e_1(FILE* fp, tokenptr* tokp){
     char c = getc(fp);
+    if(c == '\n') linea_actual++;
+    
     if(isdigit(c)){
         valor = valor * 10 + _valor(c);
         return e_1(fp, tokp);
@@ -235,25 +238,38 @@ int e_1(FILE* fp, tokenptr* tokp){
     }
     else{
         ungetc(c, fp);
+        // Verificar si hay caracteres inválidos después del número
+        if(!isspace(c) && c != EOF) {
+            char lexema[50];
+            snprintf(lexema, 50, "%d%c", valor, c);
+            manejar_error_lexico(ERR_INT_MALFORMED, linea_actual, lexema);
+        }
         return e_11(tokp);
     }
 }
 
 int e_2(FILE* fp, tokenptr* tokp){
     char c = getc(fp);
+    if(c == '\n') linea_actual++;
+    
     if(isdigit(c)){
         decim *= 10;
         valor = valor * 10 + _valor(c);
         return e_3(fp, tokp);
     }
     else{
-        ungetc(c, fp);
+        // ERROR: float mal formado "123."
+        char lexema[50];
+        snprintf(lexema, 50, "%d.", valor);
+        manejar_error_lexico(ERR_FLOAT_MALFORMED, linea_actual, lexema);
         return ERR;
     }
 }
 
 int e_3(FILE* fp, tokenptr* tokp){
     char c = getc(fp);
+    if(c == '\n') linea_actual++;
+    
     if(isdigit(c)){
         decim *= 10;
         valor = valor * 10 + _valor(c);
@@ -261,19 +277,33 @@ int e_3(FILE* fp, tokenptr* tokp){
     }
     else{
         ungetc(c, fp);
+        // Verificar si hay caracteres inválidos después del float
+        if(!isspace(c) && c != EOF) {
+            char lexema[50];
+            snprintf(lexema, 50, "%d.%d%c", valor/decim, valor%decim, c);
+            manejar_error_lexico(ERR_FLOAT_MALFORMED, linea_actual, lexema);
+        }
         return e_12(tokp);
     }
 }
 
 int e_4(FILE* fp, tokenptr* tokp){
     char c = getc(fp);
+    if(c == '\n') linea_actual++;
+    
     if(cad_long >= cad_capacidad - 1){
-        aumentar_capacidad(&cadena, &cad_capacidad);  // CORRECCIÓN
+        aumentar_capacidad(&cadena, &cad_capacidad);
     }
+    
     if(c == '\''){
         cadena[cad_long] = c;
         cad_long++;
         return e_13(tokp);
+    }
+    else if(c == EOF){
+        // ERROR: cadena no cerrada
+        manejar_error_lexico(ERR_STRING_UNCLOSED, linea_actual, cadena);
+        return ERR;
     }
     else{
         cadena[cad_long] = c;
@@ -284,9 +314,12 @@ int e_4(FILE* fp, tokenptr* tokp){
 
 int e_5(FILE* fp, tokenptr* tokp){
     char c = getc(fp);
+    if(c == '\n') linea_actual++;
+    
     if(cad_long >= cad_capacidad - 1){
-        aumentar_capacidad(&cadena, &cad_capacidad);  // CORRECCIÓN
+        aumentar_capacidad(&cadena, &cad_capacidad);
     }
+    
     if(c == '_' || isalnum(c)){
         cadena[cad_long] = c;
         cad_long++;
@@ -296,6 +329,12 @@ int e_5(FILE* fp, tokenptr* tokp){
     else{
         ungetc(c, fp);
         cadena[cad_long] = '\0';
+        
+        // Verificar si el identificador es válido
+        if(isdigit(cadena[0])) {
+            // ERROR: identificador empieza con dígito
+            manejar_error_lexico(ERR_IDENTIFIER_INVALID, linea_actual, cadena);
+        }
         
         int pr_idx = es_pal_reserv(cadena);
         if(pr_idx >= 0){
@@ -309,6 +348,8 @@ int e_5(FILE* fp, tokenptr* tokp){
 
 int e_6(FILE* fp, tokenptr* tokp){
     char c = getc(fp);
+    if(c == '\n') linea_actual++;
+    
     if(c == '='){
         return e_16(tokp);
     }
@@ -320,6 +361,8 @@ int e_6(FILE* fp, tokenptr* tokp){
 
 int e_7(FILE* fp, tokenptr* tokp){
     char c = getc(fp);
+    if(c == '\n') linea_actual++;
+    
     if(c == '+'){
         return e_18(tokp);
     }
@@ -331,6 +374,8 @@ int e_7(FILE* fp, tokenptr* tokp){
 
 int e_8(FILE* fp, tokenptr* tokp){
     char c = getc(fp);
+    if(c == '\n') linea_actual++;
+    
     if(c == '='){
         return e_20(tokp);
     }
@@ -342,7 +387,7 @@ int e_8(FILE* fp, tokenptr* tokp){
 
 int e_11(tokenptr* tokp){
     printf("int: %d\n", valor);
-    token t = crear_token_int(valor);  // CORRECCIÓN: sin malloc
+    token t = crear_token_int(valor);
     add_token(tokp, t);
     return OK;
 }
@@ -360,7 +405,7 @@ int e_13(tokenptr* tokp){
     printf("string: %s\n", cadena);
     token t = crear_token_string(cadena);
     add_token(tokp, t);
-    free(cadena);  // CORRECCIÓN: liberar después de duplicar
+    free(cadena);
     cadena = NULL;
     return OK;
 }
@@ -395,6 +440,8 @@ int e_15(tokenptr* tokp){
 
 int e_16(tokenptr* tokp){
     printf("PR: !=\n");
+    token t = crear_token_pr(COMPEQ);
+    add_token(tokp, t);
     return OK;
 }
 
@@ -428,20 +475,30 @@ int e_20(tokenptr* tokp){
 
 int e_c1(FILE* fp){
     char c = getc(fp);
+    if(c == '\n') linea_actual++;
+    
     if(c == '*'){
         return e_c2(fp);
     }
     else{
         ungetc(c, fp);
-        printf("err\n");
+        char lexema[2] = {'/', c, '\0'};
+        manejar_error_lexico(ERR_UNKNOWN_TOKEN, linea_actual, lexema);
         return ERR;
     }
 }
 
 int e_c2(FILE* fp){
     char c = getc(fp);
+    if(c == '\n') linea_actual++;
+    
     if(c == '*'){
         return e_c3(fp);
+    }
+    else if(c == EOF){
+        // ERROR: comentario no cerrado
+        manejar_error_lexico(ERR_COMMENT_UNCLOSED, linea_actual, "/*");
+        return ERR;
     }
     else{
         return e_c2(fp);
@@ -450,8 +507,15 @@ int e_c2(FILE* fp){
 
 int e_c3(FILE* fp){
     char c = getc(fp);
+    if(c == '\n') linea_actual++;
+    
     if(c == '/'){
         return e_cFIN();
+    }
+    else if(c == EOF){
+        // ERROR: comentario no cerrado
+        manejar_error_lexico(ERR_COMMENT_UNCLOSED, linea_actual, "/*");
+        return ERR;
     }
     else{
         return e_c2(fp);
@@ -465,7 +529,9 @@ int e_cFIN(){
 
 tokenptr* procesar_fichero(FILE* fp){
     tokenptr* tokens = malloc(sizeof(tokenptr));
-    if(!tokens) return NULL;
+    if(!tokens) {
+        manejar_error_lexico(ERR_MEMORY, linea_actual, "crear tokenptr");
+    }
     
     tokens->ptr = NULL;
     tokens->size = 0;
@@ -474,7 +540,7 @@ tokenptr* procesar_fichero(FILE* fp){
     while((next_c = getc(fp)) != EOF){
         ungetc(next_c, fp);
         if(start(fp, tokens) == ERR) {
-            fprintf(stderr, "Error procesando token\n");
+            // Si start retorna ERR, ya se habrá mostrado el error
             break;
         }
     }
