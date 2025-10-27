@@ -1,5 +1,5 @@
 #include "estados.h"
-#include "error_manager.c"
+#include "error_manager.h"
 #include <stdlib.h>
 #include <string.h>
 #define OK 0
@@ -239,11 +239,7 @@ int e_1(FILE* fp, tokenptr* tokp){
     else{
         ungetc(c, fp);
         // Verificar si hay caracteres inválidos después del número
-        if(!isspace(c) && c != EOF) {
-            char lexema[50];
-            snprintf(lexema, 50, "%d%c", valor, c);
-            manejar_error_lexico(ERR_INT_MALFORMED, linea_actual, lexema);
-        }
+   
         return e_11(tokp);
     }
 }
@@ -278,11 +274,7 @@ int e_3(FILE* fp, tokenptr* tokp){
     else{
         ungetc(c, fp);
         // Verificar si hay caracteres inválidos después del float
-        if(!isspace(c) && c != EOF) {
-            char lexema[50];
-            snprintf(lexema, 50, "%d.%d%c", valor/decim, valor%decim, c);
-            manejar_error_lexico(ERR_FLOAT_MALFORMED, linea_actual, lexema);
-        }
+      
         return e_12(tokp);
     }
 }
@@ -482,7 +474,7 @@ int e_c1(FILE* fp){
     }
     else{
         ungetc(c, fp);
-        char lexema[2] = {'/', c, '\0'};
+        char lexema[2] = "/";
         manejar_error_lexico(ERR_UNKNOWN_TOKEN, linea_actual, lexema);
         return ERR;
     }
