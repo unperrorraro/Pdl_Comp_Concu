@@ -2,6 +2,77 @@
 #include <stdio.h>
 #include <string.h>
 
+void liberar_simbolo(simbolo* s) {
+    if (!s) return;
+    
+    // Liberar el lexema
+    if (s->lexema) {
+        free(s->lexema);
+        s->lexema = NULL;
+    }
+    
+    // Liberar el array de tipos de parámetros
+    if (s->tipo_param) {
+        free(s->tipo_param);
+        s->tipo_param = NULL;
+    }
+    
+    // Si es una función, liberar su tabla local recursivamente
+    if (s->tipo == FUNCT && s->puntero_tabla) {
+        liberar_tabla(s->puntero_tabla);
+        s->puntero_tabla = NULL;
+    }
+    
+    // NO liberamos s->siguiente aquí porque lo manejaremos en liberar_tabla
+}
+
+/**
+ * Libera toda la memoria de una tabla de símbolos
+ * incluyendo todas sus tablas locales (recursivamente)
+ * 
+ * @param T Puntero a la tabla a liberar
+ */
+void liberar_tabla(tabla* T) {
+    if (!T) return;
+    
+    int i;
+    
+    // Liberar el nombre de la tabla
+    if (T->nombre) {
+        free(T->nombre);
+        T->nombre = NULL;
+    }
+    
+    // Liberar todos los símbolos del array principal
+    if (T->simbolos) {
+        for (i = 0; i < T->tamano; i++) {
+            if (T->simbolos[i]) {
+                liberar_simbolo(T->simbolos[i]);
+                free(T->simbolos[i]);
+                T->simbolos[i] = NULL;
+            }
+        }
+        free(T->simbolos);
+        T->simbolos = NULL;
+    }
+    
+    // Liberar el array de hash_symbols
+    // NOTA: No liberamos los símbolos apuntados porque ya se liberaron arriba
+    if (T->hash_symbols) {
+        free(T->hash_symbols);
+        T->hash_symbols = NULL;
+    }
+    
+    // Liberar el array de hash_ptr
+    if (T->hash_ptr) {
+        free(T->hash_ptr);
+        T->hash_ptr = NULL;
+    }
+    
+    // Finalmente liberar la tabla misma
+    free(T);
+}
+
 
 int insertarOrdenado(int **arr, int *size, int valor) {
 
@@ -753,10 +824,14 @@ int main(int argc, char const *argv[]){
 
     fclose(fp);
 
-   tabla* tab =procesar_tokens(toks->ptr,toks->size);
+   tabla* global =procesar_tokens(toks->ptr,toks->size);
 
    printf("-----------------------TABLAS-------------------\n\n\n");
 
-   formatear_tabla2(tab);
+   formatear_tabla2(global);
+
+  liberar_tabla(global);
+  liberar_tokenptr(toks);
     
+   printf("OK \n");
 }

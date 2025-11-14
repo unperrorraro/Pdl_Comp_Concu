@@ -7,6 +7,56 @@
 
 enum opc_form {INT,FLOAT,ID,C,PR}; //Valor, Cadena, Palabra reservada
 
+void liberar_token(token* t) {
+    if (!t) return;
+    
+    // Si el token es de tipo TYPESTR, puede tener memoria dinámica
+    if (t->type == TYPESTR) {
+        // Liberar id.cadena (identificadores)
+        if (t->id.cadena) {
+            free(t->id.cadena);
+            t->id.cadena = NULL;
+        }
+    }
+    
+    // Si el token es de tipo STR_T (literal string), liberar atrib.cadena
+    if (t->type == TYPEINT && t->id.palabra_Res == STR_T) {
+        if (t->atrib.cadena) {
+            free(t->atrib.cadena);
+            t->atrib.cadena = NULL;
+        }
+    }
+}
+
+/**
+ * Libera toda la memoria de un tokenptr (array de tokens)
+ * 
+ * @param tokp Puntero al tokenptr a liberar
+ */
+void liberar_tokenptr(tokenptr* tokp) {
+    if (!tokp) return;
+    
+    int i;
+    
+    // Liberar cada token del array
+    if (tokp->ptr) {
+        for (i = 0; i < tokp->size; i++) {
+            liberar_token(&tokp->ptr[i]);
+        }
+        
+        // Liberar el array de tokens
+        free(tokp->ptr);
+        tokp->ptr = NULL;
+    }
+    
+    // Resetear el tamaño
+    tokp->size = 0;
+    
+    // Finalmente liberar la estructura tokenptr
+    free(tokp);
+}
+
+
 /**Devuelve un string en formato token tipo:
  * <Código,Atributo>
  * 
@@ -14,6 +64,8 @@ enum opc_form {INT,FLOAT,ID,C,PR}; //Valor, Cadena, Palabra reservada
  * 
  * IMPORTANTE: ESTA FUNCIÓN DEVUELVE MEMORIA ASIGNADA, LIBERAR TRAS USAR. 
  */
+
+
 char* formatear_token(token* t){
 
 
@@ -120,33 +172,4 @@ else if (es_token_literal(t)) {
 
 
 
-/*int main(int argc, char const *argv[])
-{   
-    char* resultado;
-    token* a;
 
-    FILE* p = fopen(argv[1],"w");
-    if(p==NULL){
-        fprintf(stderr,"Error al abrir/crear el archivo\n");
-        return -1;
-    }
-
-    a=malloc(sizeof(token));
-    a->lexema="valor";
-    a->atrib.valor=26;
-    resultado=formatear_token(a,valor);
-    fprintf(p,"%s\n",resultado);
-
-    a->lexema="nombre";
-    a->atrib.cadena="Andre García Martínez";
-    resultado=formatear_token(a,cadena);
-    fprintf(p,"%s\n",resultado);
-
-    a->lexema="if";
-    resultado=formatear_token(a,p_reserv);
-    fprintf(p,"%s\n",resultado);
-
-    free(resultado);
-    free(a);
-    return 0;
-}*/
