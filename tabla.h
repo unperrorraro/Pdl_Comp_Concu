@@ -35,6 +35,8 @@ typedef struct simbolo {
 int insertarOrdenado(int **arr, int *size, int valor) ;
 int estaEnArray(int *arr, int size, int valor);
 
+void liberar_simbolo(simbolo* s); 
+void liberar_tabla(tabla* T);
 
 tabla *create_table(char* nom);
 simbolo*  add_var(tabla *T,  token Id,token var);

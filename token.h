@@ -28,8 +28,8 @@ typedef struct tokenptr{
     token* ptr;
     int size;
 }tokenptr;
-
-
+void liberar_token(token* t);
+void liberar_tokenptr(tokenptr* tokp);
 
 int isId_tok(token T);
 char* formatear_token(token* t);
