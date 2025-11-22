@@ -1,0 +1,94 @@
+Terminales = { let function int float boolean string void if else while return read write ( ) { } ; , = + == != ID NUMERO CADENA Lambda }
+NoTerminales = { Programa DeclaracionLista Declaracion VarDeclaracion FunDeclaracion Tipo Parametros ListaParametros ListaParametrosResto Parametro SentenciaCompuesta DeclaracionesLocales ListaSentencias Sentencia ExpresionSentencia SentenciaSeleccion SentenciaIteracion SentenciaRetorno Expresion ExpresionSimple ExpresionAditiva Termino Factor Llamada Argumentos ListaArgumentos ListaArgumentosResto }
+Terminales = { let function int float boolean string void if else while return read write ( ) { } ; , = + - * / == != ID NUMERO CADENA Lambda }
+NoTerminales = { Programa DeclaracionLista Declaracion VarDeclaracion FunDeclaracion Tipo Parametros ListaParametros ListaParametrosResto Parametro SentenciaCompuesta DeclaracionesLocales ListaSentencias Sentencia ExpresionSentencia SentenciaSeleccion SentenciaIteracion SentenciaRetorno Expresion ExpresionSimple ExpresionAditiva Termino Factor Llamada Argumentos ListaArgumentos ListaArgumentosResto }
+
+Axioma = Programa
+
+Producciones = {
+
+Programa -> DeclaracionLista
+
+DeclaracionLista -> Declaracion DeclaracionLista
+DeclaracionLista -> Lambda
+
+Declaracion -> VarDeclaracion
+Declaracion -> FunDeclaracion
+
+VarDeclaracion -> let Tipo ID ;
+
+FunDeclaracion -> function Tipo ID ( Parametros ) SentenciaCompuesta
+
+Tipo -> int
+Tipo -> float
+Tipo -> boolean
+Tipo -> string
+Tipo -> void
+
+Parametros -> ListaParametros
+Parametros -> void
+Parametros -> Lambda
+
+ListaParametros -> Parametro ListaParametrosResto
+
+ListaParametrosResto -> , Parametro ListaParametrosResto
+ListaParametrosResto -> Lambda
+
+Parametro -> Tipo ID
+
+SentenciaCompuesta -> { DeclaracionesLocales ListaSentencias }
+
+DeclaracionesLocales -> Lambda
+DeclaracionesLocales -> VarDeclaracion DeclaracionesLocales
+
+ListaSentencias -> Lambda
+ListaSentencias -> Sentencia ListaSentencias
+
+Sentencia -> ExpresionSentencia
+Sentencia -> SentenciaCompuesta
+Sentencia -> SentenciaSeleccion
+Sentencia -> SentenciaIteracion
+Sentencia -> SentenciaRetorno
+
+ExpresionSentencia -> Expresion ;
+ExpresionSentencia -> ;
+
+SentenciaSeleccion -> if ( Expresion ) Sentencia
+SentenciaSeleccion -> if ( Expresion ) Sentencia else Sentencia
+
+SentenciaIteracion -> while ( Expresion ) Sentencia
+
+SentenciaRetorno -> return ;
+SentenciaRetorno -> return Expresion ;
+
+Expresion -> ID = Expresion
+Expresion -> ExpresionSimple
+
+ExpresionSimple -> ExpresionAditiva
+ExpresionSimple -> ExpresionAditiva == ExpresionAditiva
+ExpresionSimple -> ExpresionAditiva != ExpresionAditiva
+
+ExpresionAditiva -> Termino
+ExpresionAditiva -> ExpresionAditiva + Termino
+ExpresionAditiva -> ExpresionAditiva - Termino
+
+Termino -> Factor
+Termino -> Termino * Factor
+Termino -> Termino / Factor
+
+Factor -> ( Expresion )
+Factor -> ID
+Factor -> ID ( Argumentos )
+Factor -> NUMERO
+Factor -> CADENA
+
+Llamada -> ID ( Argumentos )
+
+Argumentos -> ListaArgumentos
+Argumentos -> Lambda
+
+ListaArgumentos -> Expresion ListaArgumentosResto
+
+ListaArgumentosResto -> , Expresion ListaArgumentosResto
+ListaArgumentosResto -> Lambda
+}
