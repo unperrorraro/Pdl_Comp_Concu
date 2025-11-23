@@ -1,5 +1,4 @@
-Terminales = { let function int float boolean string void if else while return read write ( ) { } ; , = + == != ID NUMERO CADENA Lambda }
-NoTerminales = { Programa DeclaracionLista Declaracion VarDeclaracion FunDeclaracion Tipo Parametros ListaParametros ListaParametrosResto Parametro SentenciaCompuesta DeclaracionesLocales ListaSentencias Sentencia ExpresionSentencia SentenciaSeleccion SentenciaIteracion SentenciaRetorno Expresion ExpresionSimple ExpresionAditiva Termino Factor Llamada Argumentos ListaArgumentos ListaArgumentosResto }
+
 Terminales = { let function int float boolean string void if else while return read write ( ) { } ; , = + - * / == != ID NUMERO CADENA Lambda }
 NoTerminales = { Programa DeclaracionLista Declaracion VarDeclaracion FunDeclaracion Tipo Parametros ListaParametros ListaParametrosResto Parametro SentenciaCompuesta DeclaracionesLocales ListaSentencias Sentencia ExpresionSentencia SentenciaSeleccion SentenciaIteracion SentenciaRetorno Expresion ExpresionSimple ExpresionAditiva Termino Factor Llamada Argumentos ListaArgumentos ListaArgumentosResto }
 
@@ -49,6 +48,8 @@ Sentencia -> SentenciaCompuesta
 Sentencia -> SentenciaSeleccion
 Sentencia -> SentenciaIteracion
 Sentencia -> SentenciaRetorno
+Sentencia -> SentenciaEscribir
+
 
 ExpresionSentencia -> Expresion ;
 ExpresionSentencia -> ;
@@ -61,12 +62,13 @@ SentenciaIteracion -> while ( Expresion ) Sentencia
 SentenciaRetorno -> return ;
 SentenciaRetorno -> return Expresion ;
 
+SentenciaEscribir -> write Expresion ;
+
 Expresion -> ID = Expresion
 Expresion -> ExpresionSimple
 
 ExpresionSimple -> ExpresionAditiva
 ExpresionSimple -> ExpresionAditiva == ExpresionAditiva
-ExpresionSimple -> ExpresionAditiva != ExpresionAditiva
 
 ExpresionAditiva -> Termino
 ExpresionAditiva -> ExpresionAditiva + Termino
