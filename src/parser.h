@@ -55,6 +55,7 @@ int expression_stmt();
 int selection_stmt();
 int iteration_stmt();
 int return_stmt();
+int write_stmt();
 int expression();
 int simple_expression();
 int additive_expression();

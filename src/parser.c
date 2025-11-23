@@ -581,6 +581,10 @@ int statement() {
   } else if (es_token_pr(current) && current->id.palabra_Res == RET) {
     trace_production(28); // Sentencia -> SentenciaRetorno
     return return_stmt();
+  } else if (es_token_pr(current) && current->id.palabra_Res == WR) {
+    trace_production(54); // Sentencia -> SentenciaRetorno
+    return write_stmt();
+
   } else {
     trace_production(24); // Sentencia -> ExpresionSentencia
     return expression_stmt();
@@ -769,7 +773,38 @@ int return_stmt() {
 
   return SYNTAX_OK;
 }
+// WRITE-STMT → RETURN ; | RETURN EXPRESSION ;
+int write_stmt() {
+  printf("Analizando: write_stmt\n");
 
+  token *current = get_current_token();
+
+  current_token_index++;
+  trace_production(55); // SentenciaEscribir -> write exp ;
+  vast_add_node("WriteStatement", NULL, current_line);
+
+  // ;
+  if (match(PCOMA)) {
+    report_syntax_error(ERR_UNEXPECTED_TOKEN, "No se puede hacer write vacio",
+                        get_current_token());
+    return SYNTAX_ERROR;
+  }
+  // Siempre empezar con producción simple
+
+  vast_add_node("WriteValue", NULL, current_line);
+  vast_start_children("WriteValue");
+  if (expression() == SYNTAX_ERROR) {
+    vast_end_children();
+    return SYNTAX_ERROR;
+  }
+  vast_end_children();
+  if (!match(PCOMA)) {
+    report_syntax_error(ERR_MISSING_SEMICOLON, "Se esperaba ';'",
+                        get_current_token());
+    return SYNTAX_ERROR;
+  }
+  return SYNTAX_OK;
+}
 // EXPRESSION → ID = EXPRESSION | SIMPLE-EXPRESSION
 int expression() {
   printf("Analizando: expression\n");
