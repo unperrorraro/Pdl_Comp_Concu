@@ -1,0 +1,5 @@
+function void test() {
+    if (1 == ) {  // Falta expresión después de ==
+        return;
+    }
+}

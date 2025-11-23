@@ -1,0 +1,5 @@
+let int a;
+let int b;
+function int main() {
+    return a + ;  // Falta expresión después de +
+}

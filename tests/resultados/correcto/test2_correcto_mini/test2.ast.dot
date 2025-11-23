@@ -1,0 +1,24 @@
+digraph AST {
+  node [shape=box, fontname="Arial"];
+  rankdir=TB;
+
+  node0 [label="Program"];
+  node1 [label="FunctionDeclaration"];
+  node2 [label="ReturnType"];
+  node3 [label="TypeSpecifier\nint"];
+  node4 [label="FunctionName\n<suma,1703>"];
+  node5 [label="Parameters"];
+  node6 [label="CompoundStatement"];
+  node7 [label="LocalDeclarations"];
+  node8 [label="StatementList"];
+  node9 [label="ReturnStatement"];
+  node10 [label="ReturnValue"];
+  node11 [label="Number\n<int,5>"];
+
+  node0 -> node1;
+  node0 -> node2;
+  node2 -> node3;
+  node8 -> node9;
+  node8 -> node10;
+  node10 -> node11;
+}

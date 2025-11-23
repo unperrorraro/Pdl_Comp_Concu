@@ -1,0 +1,32 @@
+digraph AST {
+  node [shape=box, fontname="Arial"];
+  rankdir=TB;
+
+  node0 [label="Program"];
+  node1 [label="FunctionDeclaration"];
+  node2 [label="ReturnType"];
+  node3 [label="TypeSpecifier\nvoid"];
+  node4 [label="FunctionName\n<test,1678>"];
+  node5 [label="Parameters"];
+  node6 [label="CompoundStatement"];
+  node7 [label="LocalDeclarations"];
+  node8 [label="StatementList"];
+  node9 [label="IfStatement"];
+  node10 [label="Condition"];
+  node11 [label="Number\n<int,1>"];
+  node12 [label="ThenBranch"];
+  node13 [label="CompoundStatement"];
+  node14 [label="LocalDeclarations"];
+  node15 [label="StatementList"];
+  node16 [label="ReturnStatement"];
+
+  node0 -> node1;
+  node0 -> node2;
+  node2 -> node3;
+  node8 -> node9;
+  node8 -> node10;
+  node10 -> node11;
+  node12 -> node13;
+  node12 -> node14;
+  node15 -> node16;
+}

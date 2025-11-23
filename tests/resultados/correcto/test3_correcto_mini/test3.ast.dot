@@ -1,0 +1,38 @@
+digraph AST {
+  node [shape=box, fontname="Arial"];
+  rankdir=TB;
+
+  node0 [label="Program"];
+  node1 [label="VarDeclaration"];
+  node2 [label="Type"];
+  node3 [label="TypeSpecifier\nint"];
+  node4 [label="Identifier\n<a,97>"];
+  node5 [label="VarDeclaration"];
+  node6 [label="Type"];
+  node7 [label="TypeSpecifier\nint"];
+  node8 [label="Identifier\n<b,98>"];
+  node9 [label="FunctionDeclaration"];
+  node10 [label="ReturnType"];
+  node11 [label="TypeSpecifier\nint"];
+  node12 [label="FunctionName\n<main,1580>"];
+  node13 [label="Parameters"];
+  node14 [label="CompoundStatement"];
+  node15 [label="LocalDeclarations"];
+  node16 [label="StatementList"];
+  node17 [label="ReturnStatement"];
+  node18 [label="ReturnValue"];
+  node19 [label="Identifier\n<a,97>"];
+  node20 [label="BinaryOperation\n+"];
+  node21 [label="Identifier\n<b,98>"];
+
+  node0 -> node1;
+  node0 -> node2;
+  node2 -> node3;
+  node6 -> node7;
+  node10 -> node11;
+  node16 -> node17;
+  node16 -> node18;
+  node18 -> node19;
+  node18 -> node20;
+  node18 -> node21;
+}

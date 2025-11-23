@@ -1,0 +1,3 @@
+function int suma( {  // Falta parámetros y )
+    return 5;
+}
