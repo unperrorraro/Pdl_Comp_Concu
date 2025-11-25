@@ -1,70 +1,108 @@
 
-Terminales = { let function int float boolean string void if else while return read write ( ) { } ; , = + - * / == != ID NUMERO CADENA Lambda }
-NoTerminales = { Programa DeclaracionLista Declaracion VarDeclaracion FunDeclaracion Tipo Parametros ListaParametros ListaParametrosResto Parametro SentenciaCompuesta DeclaracionesLocales ListaSentencias Sentencia ExpresionSentencia SentenciaSeleccion SentenciaIteracion SentenciaRetorno Expresion ExpresionSimple ExpresionAditiva Termino Factor Llamada Argumentos ListaArgumentos ListaArgumentosResto }
+
+Terminales = { let function int float boolean string void if else while do return  write ( ) { } ; , = + - * / ==  ID NUMERO CADENA Lambda }
+NoTerminales = { Programa, SentenciayDeclaracionLista, Declaracion, VarDeclaracion,FunDeclaracion, TipoVar, TipoFunc, Parametros, ListaParametros,
+  ListaParametrosResto, Parametro, CuerpoFunc,
+  SentenciayDeclaracionInFuncLista, Sentencia, SentenciaInFunc,
+  Sentencia-aux, SentenciaSeleccion, SentenciaSeleccionInFunc,
+  SentenciaIteracion, SentenciaIteracionInFunc,
+  SentenciaRetorno, SentenciaEscribir, SentenciaLlamada,
+  ExpresionSentencia, Expresion, ExpresionSimple, ExpresionAditiva,
+  Factor, Llamada, Argumentos }
 
 Axioma = Programa
 
 Producciones = {
 
-Programa -> DeclaracionLista
+Programa ->SentenciayDeclaracionLista
 
-DeclaracionLista -> Declaracion DeclaracionLista
-DeclaracionLista -> Lambda
 
-Declaracion -> VarDeclaracion
-Declaracion -> FunDeclaracion
-Declaracion -> ExpresionSentencia
+SentenciayDeclaracionLista -> Declaracion SentenciayDeclaracionLista
+SentenciayDeclaracionLista -> Sentencia SentenciayDeclaracionLista
+
+SentenciayDeclaracionLista -> Declaracion 
+SentenciayDeclaracionLista -> Sentencia 
+
+
+
+
+
+Declaracion ->  VarDeclaracion
+Declaracion ->  FunDeclaracion
+
+
+
+Sentencia -> Sentencia-aux
+Sentencia -> SentenciaSeleccion
+Sentencia -> SentenciaIteracion
+
+Sentencia-aux -> ExpresionSentencia
+Sentencia-aux -> SentenciaEscribir
+Sentencia-aux -> SentenciaLlamada
+
 
 VarDeclaracion -> let TipoVar ID ;
 
-FunDeclaracion -> function TipoFunc ID ( Parametros ) { SentenciaCompuesta }
+FunDeclaracion -> function TipoFunc ID ( Parametros ) { CuerpoFunc }
 
 TipoVar -> int
 TipoVar -> float
 TipoVar -> boolean
 TipoVar -> string
 
-TipoFunc -> TipoVares
+TipoFunc -> TipoVar
 TipoFunc -> void
 
-Parametros -> ListaParametros
 Parametros -> void
+Parametros -> Parametro-aux
 
-ListaParametros -> Parametro ListaParametrosResto
+Parametro-aux -> Parametro , Parametro-aux
+Parametro-aux -> Parametro
+Parametro -> TipoVar ID
 
-ListaParametrosResto -> , Parametro ListaParametrosResto
-ListaParametrosResto -> Lambda
 
-Parametro -> Tipo ID
 
-SentenciaCompuesta -> { DeclaracionesLocales ListaSentencias }
+CuerpoFunc -> SentenciayDeclaracionInFuncLista 
 
-DeclaracionesLocales -> Lambda
-DeclaracionesLocales -> VarDeclaracion DeclaracionesLocales
 
-ListaSentencias -> Lambda
-ListaSentencias -> Sentencia ListaSentencias
+SentenciayDeclaracionInFuncLista -> VarDeclaracion SentenciayDeclaracionInFuncLista
+SentenciayDeclaracionInFuncLista -> SentenciaInFunc SentenciayDeclaracionInFuncLista
 
-Sentencia -> ExpresionSentencia
-Sentencia -> SentenciaCompuesta
-Sentencia -> SentenciaSeleccion
-Sentencia -> SentenciaIteracion
-Sentencia -> SentenciaRetorno
-Sentencia -> SentenciaEscribir
+
+SentenciayDeclaracionInFuncLista -> SentenciaInFunc 
+SentenciayDeclaracionInFuncLista -> VarDeclaracion 
+
+
+
+SentenciaInFunc -> Sentencia-aux
+
+SentenciaInFunc -> SentenciaSeleccionInFunc
+SentenciaInFunc -> SentenciaIteracionInFunc
+SentenciaInFunc -> SentenciaRetorno
+
+
 
 
 ExpresionSentencia -> Expresion ;
 
 
-SentenciaSeleccion -> if ( Expresion ) { Sentencia }
+SentenciaSeleccion -> if ( Expresion ) { SentenciayDeclaracionLista }
+SentenciaSeleccionInFunc -> if ( Expresion ) { SentenciayDeclaracionInFuncLista }
 
-SentenciaIteracion -> do { Sentencia } while ( Expresion ) ;
-SentenciaIteracion -> while ( Expresion ) { Sentencia }
+SentenciaIteracionInFunc -> do { SentenciayDeclaracionInFuncLista } while ( Expresion ) ;
+SentenciaIteracionInFunc -> while ( Expresion ) { SentenciayDeclaracionInFuncLista }
+
+SentenciaIteracion -> do { SentenciayDeclaracionLista } while ( Expresion ) ;
+SentenciaIteracion -> while ( Expresion ) { SentenciayDeclaracionLista }
 
 SentenciaRetorno -> return ;
 SentenciaRetorno -> return Expresion ;
 
 SentenciaEscribir -> write Expresion ;
+
+
+SentenciaLlamada -> Llamada
+
 
 Expresion -> ID = Expresion
 Expresion -> ExpresionSimple
@@ -72,13 +110,12 @@ Expresion -> ExpresionSimple
 ExpresionSimple -> ExpresionAditiva
 ExpresionSimple -> ExpresionAditiva == ExpresionAditiva
 
-ExpresionAditiva -> Termino
-ExpresionAditiva -> ExpresionAditiva + Termino
-ExpresionAditiva -> ExpresionAditiva - Termino
+ExpresionAditiva -> Factor
+ExpresionAditiva -> ExpresionAditiva + Factor
+ExpresionAditiva -> ExpresionAditiva - Factor
+ExpresionAditiva -> ExpresionAditiva * Factor
+ExpresionAditiva -> ExpresionAditiva / Factor
 
-Termino -> Factor
-Termino -> Termino * Factor
-Termino -> Termino / Factor
 
 Factor -> ( Expresion )
 Factor -> ID
@@ -86,13 +123,9 @@ Factor -> ID ( Argumentos )
 Factor -> NUMERO
 Factor -> CADENA
 
-Llamada -> ID ( Argumentos )
+Llamada -> ID ( Argumentos );
+Llamada -> ID ( );
 
-Argumentos -> ListaArgumentos
-Argumentos -> Lambda
 
-ListaArgumentos -> Expresion ListaArgumentosResto
-
-ListaArgumentosResto -> , Expresion ListaArgumentosResto
-ListaArgumentosResto -> Lambda
-}
+Argumentos -> Expresion 
+Argumentos -> Argumentos , Expresion 
