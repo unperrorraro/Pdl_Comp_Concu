@@ -13,20 +13,22 @@ DeclaracionLista -> Lambda
 
 Declaracion -> VarDeclaracion
 Declaracion -> FunDeclaracion
+Declaracion -> ExpresionSentencia
 
-VarDeclaracion -> let Tipo ID ;
+VarDeclaracion -> let TipoVar ID ;
 
-FunDeclaracion -> function Tipo ID ( Parametros ) SentenciaCompuesta
+FunDeclaracion -> function TipoFunc ID ( Parametros ) { SentenciaCompuesta }
 
-Tipo -> int
-Tipo -> float
-Tipo -> boolean
-Tipo -> string
-Tipo -> void
+TipoVar -> int
+TipoVar -> float
+TipoVar -> boolean
+TipoVar -> string
+
+TipoFunc -> TipoVares
+TipoFunc -> void
 
 Parametros -> ListaParametros
 Parametros -> void
-Parametros -> Lambda
 
 ListaParametros -> Parametro ListaParametrosResto
 
@@ -52,12 +54,12 @@ Sentencia -> SentenciaEscribir
 
 
 ExpresionSentencia -> Expresion ;
-ExpresionSentencia -> ;
 
-SentenciaSeleccion -> if ( Expresion ) Sentencia
-SentenciaSeleccion -> if ( Expresion ) Sentencia else Sentencia
 
-SentenciaIteracion -> while ( Expresion ) Sentencia
+SentenciaSeleccion -> if ( Expresion ) { Sentencia }
+
+SentenciaIteracion -> do { Sentencia } while ( Expresion ) ;
+SentenciaIteracion -> while ( Expresion ) { Sentencia }
 
 SentenciaRetorno -> return ;
 SentenciaRetorno -> return Expresion ;
