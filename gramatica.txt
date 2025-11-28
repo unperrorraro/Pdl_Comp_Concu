@@ -74,13 +74,8 @@ SentenciayDeclaracionInFuncLista -> VarDeclaracion
 
 
 
-SentenciaInFunc -> Sentencia-aux
-
-SentenciaInFunc -> SentenciaSeleccionInFunc
-SentenciaInFunc -> SentenciaIteracionInFunc
+SentenciaInFunc -> Sentencia
 SentenciaInFunc -> SentenciaRetorno
-
-
 
 
 ExpresionSentencia -> Expresion ;
