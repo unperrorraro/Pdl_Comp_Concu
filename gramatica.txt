@@ -32,13 +32,10 @@ Declaracion ->  FunDeclaracion
 
 
 
-Sentencia -> Sentencia-aux
 Sentencia -> SentenciaSeleccion
 Sentencia -> SentenciaIteracion
-
-Sentencia-aux -> ExpresionSentencia
-Sentencia-aux -> SentenciaEscribir
-Sentencia-aux -> SentenciaLlamada
+Sentencia -> ExpresionSentencia
+Sentencia -> SentenciaEscribir
 
 
 VarDeclaracion -> let TipoVar ID ;
@@ -61,65 +58,51 @@ Parametro-aux -> Parametro
 Parametro -> TipoVar ID
 
 
-
 CuerpoFunc -> SentenciayDeclaracionInFuncLista 
 
 
 SentenciayDeclaracionInFuncLista -> VarDeclaracion SentenciayDeclaracionInFuncLista
 SentenciayDeclaracionInFuncLista -> SentenciaInFunc SentenciayDeclaracionInFuncLista
 
-
 SentenciayDeclaracionInFuncLista -> SentenciaInFunc 
 SentenciayDeclaracionInFuncLista -> VarDeclaracion 
-
-
 
 SentenciaInFunc -> Sentencia
 SentenciaInFunc -> SentenciaRetorno
 
 
-ExpresionSentencia -> Expresion ;
-
 
 SentenciaSeleccion -> if ( Expresion ) { SentenciayDeclaracionLista }
-SentenciaSeleccionInFunc -> if ( Expresion ) { SentenciayDeclaracionInFuncLista }
-
-SentenciaIteracionInFunc -> do { SentenciayDeclaracionInFuncLista } while ( Expresion ) ;
-SentenciaIteracionInFunc -> while ( Expresion ) { SentenciayDeclaracionInFuncLista }
 
 SentenciaIteracion -> do { SentenciayDeclaracionLista } while ( Expresion ) ;
 SentenciaIteracion -> while ( Expresion ) { SentenciayDeclaracionLista }
 
+SentenciaEscribir -> write Expresion ;
+ExpresionSentencia -> Expresion ;
+
+
 SentenciaRetorno -> return ;
 SentenciaRetorno -> return Expresion ;
 
-SentenciaEscribir -> write Expresion ;
+
+Expresion -> ( Expresion )
+Expresion ->  Expresion Operador Factor
+Expresion -> Factor
+
+Operador -> +
+Operador -> -
+Operador -> =
+Operador -> /
+Operador -> *
+Operador -> ==
+Operador -> !
 
 
-SentenciaLlamada -> Llamada
 
-
-Expresion -> ID = Expresion
-Expresion -> ExpresionSimple
-
-ExpresionSimple -> ExpresionAditiva
-ExpresionSimple -> ExpresionAditiva == ExpresionAditiva
-
-ExpresionAditiva -> Factor
-ExpresionAditiva -> ExpresionAditiva + Factor
-ExpresionAditiva -> ExpresionAditiva - Factor
-ExpresionAditiva -> ExpresionAditiva * Factor
-ExpresionAditiva -> ExpresionAditiva / Factor
-
-
-Factor -> ( Expresion )
 Factor -> ID
 Factor -> ID ( Argumentos )
 Factor -> NUMERO
 Factor -> CADENA
-
-Llamada -> ID ( Argumentos );
-Llamada -> ID ( );
 
 
 Argumentos -> Expresion 
