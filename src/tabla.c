@@ -296,7 +296,7 @@ simbolo *add_func(tabla *T, token Id, token var) {
   return T->simbolos[(T->tamano) - 1];
 }
 
-void formatear_tabla2(tabla *T) {
+void formatear_tabla(tabla *T) {
 
   char *codigos_tokens[] = {"not",   "parini", "parfin", "sum",    "autincr",
                             "coma",  "pcoma",  "eq",     "compeq", "bool",
@@ -382,7 +382,7 @@ void formatear_tabla2(tabla *T) {
 
     if (s->tipo == FUNCT && s->puntero_tabla) {
       printf("\n  Tabla local de %s:\n", s->lexema);
-      formatear_tabla2(s->puntero_tabla);
+      formatear_tabla(s->puntero_tabla);
     }
   }
   printf("\n");

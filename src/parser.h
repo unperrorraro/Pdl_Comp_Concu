@@ -38,7 +38,7 @@ void report_syntax_error(SyntaxErrorType error_type, const char *message,
                          token *t);
 
 // Funciones de análisis sintáctico
-int program();
+int program(token **tokens);
 int declaration_list();
 int declaration();
 int var_declaration();
@@ -64,7 +64,9 @@ int factor();
 int call();
 int args();
 int arg_list();
-
+int sentenciaydeclaration_list(token **tokens, int is_in_func);
+int expresion(token **tokens);
+int es_factor(token **tokens);
 // Variables globales del parser
 extern tokenptr *parser_tokens;
 extern int current_token_index;
