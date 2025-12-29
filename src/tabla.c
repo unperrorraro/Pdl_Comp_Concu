@@ -157,13 +157,13 @@ simbolo *add_var(tabla *T, token Id, token var) {
   if (!aux) {
     return NULL;
   }
-  aux->lexema = strdup(Id.id.cadena);
+  aux->lexema = strdup(Id.atrib.cadena);
   if (!aux->lexema) {
     free(aux);
     return NULL;
   }
 
-  aux->tipo = var.id.palabra_Res;
+  aux->tipo = var.id;
   aux->siguiente = NULL;
   aux->num_param = 0;
   aux->tipo_param = NULL;
@@ -181,7 +181,7 @@ simbolo *add_var(tabla *T, token Id, token var) {
   T->simbolos[(T->tamano)] = aux;
   T->tamano++;
 
-  hash = Id.atrib.valor;
+  hash = Id.hash;
   idx = estaEnArray(T->hash_ptr, T->tamano_hash, hash);
 
   if (idx > -1) {
@@ -232,7 +232,7 @@ simbolo *add_func(tabla *T, token Id, token var) {
     return NULL;
   }
 
-  aux->lexema = strdup(Id.id.cadena);
+  aux->lexema = strdup(Id.atrib.cadena);
   if (!aux->lexema) {
     free(aux);
     return NULL;
@@ -242,8 +242,8 @@ simbolo *add_func(tabla *T, token Id, token var) {
   aux->siguiente = NULL;
   aux->num_param = 0;
   aux->tipo_param = NULL;
-  aux->tipo_dev = var.id.palabra_Res;
-  aux->puntero_tabla = create_table(Id.id.cadena);
+  aux->tipo_dev = var.id;
+  aux->puntero_tabla = create_table(Id.atrib.cadena);
 
   if (!aux->puntero_tabla) {
     free(aux->lexema);
@@ -259,7 +259,7 @@ simbolo *add_func(tabla *T, token Id, token var) {
   T->simbolos[(T->tamano)] = aux;
   T->tamano++;
 
-  hash = Id.atrib.valor;
+  hash = Id.hash;
   idx = estaEnArray(T->hash_ptr, T->tamano_hash, hash);
 
   if (idx > -1) {
@@ -333,6 +333,9 @@ void formatear_tabla(tabla *T) {
     case FUNCT:
       tipo_str = "función";
       break;
+    case BOOL:
+      tipo_str = "boolean";
+      break;
     default:
       tipo_str = "otro";
       break;
@@ -358,6 +361,9 @@ void formatear_tabla(tabla *T) {
         break;
       case STR_T:
         strcat(tipo_param_str, "cadena");
+        break;
+      case BOOL:
+        strcat(tipo_param_str, "boolean");
         break;
       default:
         strcat(tipo_param_str, "otro");
@@ -413,8 +419,7 @@ tabla *procesar_tokens(token *test_tokens, int num_tokens) {
   while (i < num_tokens) {
 
     // Detectar función
-    if (es_token_pr(&test_tokens[i]) &&
-        test_tokens[i].id.palabra_Res == FUNCT) {
+    if (es_token_pr(&test_tokens[i]) && test_tokens[i].id == FUNCT) {
       i++; // Saltar FUNCT
 
       // Obtener tipo de retorno
@@ -440,12 +445,9 @@ tabla *procesar_tokens(token *test_tokens, int num_tokens) {
       num_param = 0;
       tipos_parametros = NULL;
 
-      while (!(es_token_pr(&test_tokens[i]) &&
-               test_tokens[i].id.palabra_Res == PARFIN)) {
-        if (test_tokens[i].id.palabra_Res == INT_T ||
-            test_tokens[i].id.palabra_Res == FLOAT_T ||
-            test_tokens[i].id.palabra_Res == BOOL ||
-            test_tokens[i].id.palabra_Res == STR_T) {
+      while (!(es_token_pr(&test_tokens[i]) && test_tokens[i].id == PARFIN)) {
+        if (test_tokens[i].id == INT_T || test_tokens[i].id == FLOAT_T ||
+            test_tokens[i].id == BOOL || test_tokens[i].id == STR_T) {
 
           tk_type = test_tokens[i];
           i++; // Saltar tipo
@@ -457,12 +459,12 @@ tabla *procesar_tokens(token *test_tokens, int num_tokens) {
           num_param++;
           tipos_parametros =
               realloc(tipos_parametros, num_param * sizeof(pal_res));
-          tipos_parametros[num_param - 1] = tk_type.id.palabra_Res;
+          tipos_parametros[num_param - 1] = tk_type.id;
 
           add_var(pila_tabla[pila_tabla_top], tk_id, tk_type);
 
           // Saltar COMA si existe
-          if (test_tokens[i].id.palabra_Res == COMA) {
+          if (test_tokens[i].id == COMA) {
             i++;
           }
         } else {
@@ -481,10 +483,8 @@ tabla *procesar_tokens(token *test_tokens, int num_tokens) {
       i++;
 
       // Procesar cuerpo de la función
-      while (!(es_token_pr(&test_tokens[i]) &&
-               test_tokens[i].id.palabra_Res == COMFIN)) {
-        if (es_token_pr(&test_tokens[i]) &&
-            test_tokens[i].id.palabra_Res == LET) {
+      while (!(es_token_pr(&test_tokens[i]) && test_tokens[i].id == COMFIN)) {
+        if (es_token_pr(&test_tokens[i]) && test_tokens[i].id == LET) {
           i++; // Saltar LET
 
           tk_type = test_tokens[i];
@@ -496,8 +496,7 @@ tabla *procesar_tokens(token *test_tokens, int num_tokens) {
           add_var(pila_tabla[pila_tabla_top], tk_id, tk_type);
 
           // Saltar PCOMA
-          if (es_token_pr(&test_tokens[i]) &&
-              test_tokens[i].id.palabra_Res == PCOMA) {
+          if (es_token_pr(&test_tokens[i]) && test_tokens[i].id == PCOMA) {
             i++;
           }
         } else {
@@ -511,8 +510,7 @@ tabla *procesar_tokens(token *test_tokens, int num_tokens) {
 
     }
     // Detectar variable global
-    else if (es_token_pr(&test_tokens[i]) &&
-             test_tokens[i].id.palabra_Res == LET) {
+    else if (es_token_pr(&test_tokens[i]) && test_tokens[i].id == LET) {
       i++; // Saltar LET
 
       tk_type = test_tokens[i];
@@ -524,8 +522,7 @@ tabla *procesar_tokens(token *test_tokens, int num_tokens) {
       add_var(pila_tabla[pila_tabla_top], tk_id, tk_type);
 
       // Saltar PCOMA
-      if (es_token_pr(&test_tokens[i]) &&
-          test_tokens[i].id.palabra_Res == PCOMA) {
+      if (es_token_pr(&test_tokens[i]) && test_tokens[i].id == PCOMA) {
         i++;
       }
     } else {

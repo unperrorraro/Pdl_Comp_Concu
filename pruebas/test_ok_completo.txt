@@ -30,13 +30,14 @@ if (contador == 10) {
     write 'El contador es 10';
 }
 
-if (activo != false) {
+if (activo == false) {
     write 'Está activo';
 }
 
 /* Prueba de while */
 while (contador != 100) {
-    contador++;
+   contador++;
+   contador = 5;
 }
 
 /* Prueba de do-while */

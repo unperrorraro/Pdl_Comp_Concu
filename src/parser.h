@@ -3,6 +3,7 @@
 
 #include "tabla.h"
 #include "trace_manager.h"
+#include "vast_manager.h"
 
 // Constantes para el parser
 #define SYNTAX_OK 0
@@ -28,8 +29,12 @@ typedef struct {
 } SyntaxError;
 
 // Funciones del parser
-int parse_program(tokenptr *tokens, tabla **symbol_table, SyntaxError **errors,
-                  int *error_count, const char *trace_filename);
+// int parse_program(tokenptr *tokens, tabla **symbol_table, SyntaxError
+// **errors,
+//   int *error_count, const char *trace_filename);
+int parse_program(tokenptr *tokens, tabla **symbol_table,
+                  const char *trace_filename);
+
 void init_parser(tokenptr *tokens);
 token *get_current_token();
 token *peek_next_token();
@@ -64,7 +69,7 @@ int factor();
 int call();
 int args();
 int arg_list();
-int sentenciaydeclaration_list(token **tokens, int is_in_func);
+int sentenciaydeclaration_list(token **tokens, int is_in_func, int nivel);
 int expresion(token **tokens);
 int es_factor(token **tokens);
 // Variables globales del parser

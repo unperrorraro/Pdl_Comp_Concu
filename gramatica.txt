@@ -1,12 +1,12 @@
 
 
-Terminales = { let function int float boolean string void if else while do return  write ( ) { } ; , = + - * / ==  ID NUMERO CADENA Lambda }
+Terminales = { let function int float boolean string void if else while do return  write read ( ) { } ; , = + ++  ==  ID NUMERO CADENA Lambda EOF }
 NoTerminales = { Programa, SentenciayDeclaracionLista, Declaracion, VarDeclaracion,FunDeclaracion, TipoVar, TipoFunc, Parametros, ListaParametros,
   ListaParametrosResto, Parametro, CuerpoFunc,
   SentenciayDeclaracionInFuncLista, Sentencia, SentenciaInFunc,
   Sentencia-aux, SentenciaSeleccion, SentenciaSeleccionInFunc,
   SentenciaIteracion, SentenciaIteracionInFunc,
-  SentenciaRetorno, SentenciaEscribir, SentenciaLlamada,
+  SentenciaRetorno, SentenciaEscribir,SentenciaLeer, SentenciaLlamada,
   ExpresionSentencia, Expresion, ExpresionSimple, ExpresionAditiva,
   Factor, Llamada, Argumentos }
 
@@ -35,7 +35,8 @@ Declaracion ->  FunDeclaracion
 Sentencia -> SentenciaSeleccion
 Sentencia -> SentenciaIteracion
 Sentencia -> ExpresionSentencia
-Sentencia -> SentenciaEscribir
+Sentencia -> SentenciaEscribir  
+Sentencia -> SentenciaLeer 
 
 
 VarDeclaracion -> let TipoVar ID ;
@@ -76,7 +77,7 @@ SentenciaSeleccion -> if ( Expresion ) { SentenciayDeclaracionLista }
 
 SentenciaIteracion -> do { SentenciayDeclaracionLista } while ( Expresion ) ;
 SentenciaIteracion -> while ( Expresion ) { SentenciayDeclaracionLista }
-
+SentenciaLeer -> read ID;
 SentenciaEscribir -> write Expresion ;
 ExpresionSentencia -> Expresion ;
 
@@ -90,15 +91,14 @@ Expresion ->  Expresion Operador Factor
 Expresion -> Factor
 
 Operador -> +
-Operador -> -
 Operador -> =
-Operador -> /
-Operador -> *
 Operador -> ==
 Operador -> !
 
 
 
+Factor -> ID ++
+Factor -> ++ ID 
 Factor -> ID
 Factor -> ID ( Argumentos )
 Factor -> NUMERO

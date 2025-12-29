@@ -14,28 +14,6 @@ void print_usage(const char *program_name) {
   printf("  --help                Mostrar esta ayuda\n");
 }
 
-// Función para verificar si Graphviz está instalado
-int check_graphviz_installed() {
-  return system("dot -V > /dev/null 2>&1") == 0;
-}
-
-// Función para convertir DOT a PNG
-void convert_dot_to_png(const char *dot_file, const char *png_file) {
-  char command[512];
-  snprintf(command, sizeof(command), "dot -Tpng \"%s\" -o \"%s\"", dot_file,
-           png_file);
-
-  printf("Convirtiendo %s a %s...\n", dot_file, png_file);
-  int result = system(command);
-
-  if (result == 0) {
-    printf("✅ Conversión exitosa: %s\n", png_file);
-  } else {
-    printf("❌ Error en la conversión. ¿Tienes Graphviz instalado?\n");
-    printf("   Instala con: sudo apt-get install graphviz\n");
-  }
-}
-
 int main(int argc, char const *argv[]) {
   if (argc < 2) {
     print_usage(argv[0]);
@@ -87,7 +65,23 @@ int main(int argc, char const *argv[]) {
     return -1;
   }
 
-  printf("✅ Tokens reconocidos: %d\n", toks->size);
+  printf(" Tokens reconocidos: %d\n", toks->size);
+
+  printf("prin tokens debug");
+  formatear_tokens((toks->ptr), toks->size, 1);
+  tabla *glob = procesar_tokens(toks->ptr, toks->size);
+  formatear_tabla(glob);
+
+  parse_program(toks, &glob, "trazas.txt");
+
+  if (check_graphviz_installed()) {
+    convert_dot_to_png("ast.dot", "ast.png");
+  } else {
+    printf("  Graphviz no está instalado\n");
+  }
+
+  liberar_tabla(glob);
+  printf("fin\n");
   /*
     printf("\n--- PRIMEROS 100 TOKENS ---\n");
     int max_tokens = (toks->size > 100) ? 100 : toks->size;
