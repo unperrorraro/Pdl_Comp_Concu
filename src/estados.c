@@ -14,7 +14,7 @@ float valorf;
 int cad_capacidad;
 int cad_long;
 int hash_ID;
-int linea_actual = 1; // Contador de líneas para errores
+int linea_actual = 0; // Contador de líneas para errores
 
 const char *tokens[] = {
     [NOT_T] = "!",        [PARINI] = "(",   [PARFIN] = ")",
@@ -31,7 +31,7 @@ void aumentar_capacidad(char **string, int *capacidad) {
   *capacidad += 64;
   char *temp = realloc(*string, *capacidad);
   if (!temp) {
-    manejar_error_lexico(ERR_MEMORY, linea_actual, *string);
+    report_error(ERROR_LEXICO, 107, linea_actual, *string);
   }
   *string = temp;
 }
@@ -62,7 +62,7 @@ int es_pal_reserv(char *cadena) {
 void add_token(tokenptr *tokp, token t) {
   token *temp = realloc(tokp->ptr, (tokp->size + 1) * sizeof(token));
   if (!temp) {
-    manejar_error_lexico(ERR_MEMORY, linea_actual, "añadir token");
+    report_error(ERROR_LEXICO, 107, linea_actual, "añadir token");
   }
   tokp->ptr = temp;
   tokp->ptr[tokp->size] = t;
@@ -87,7 +87,7 @@ int start(FILE *fp, tokenptr *tokp) {
     cad_capacidad = 64;
     cadena = malloc(cad_capacidad);
     if (!cadena) {
-      manejar_error_lexico(ERR_MEMORY, linea_actual, "asignar cadena");
+      report_error(ERROR_LEXICO, 107, linea_actual, "asignar cadena");
     }
     cadena[0] = c;
     cad_long = 1;
@@ -100,7 +100,7 @@ int start(FILE *fp, tokenptr *tokp) {
     cad_capacidad = 64;
     cadena = malloc(cad_capacidad);
     if (!cadena) {
-      manejar_error_lexico(ERR_MEMORY, linea_actual, "asignar cadena");
+      report_error(ERROR_LEXICO, 107, linea_actual, "asignar cadena");
     }
     cadena[0] = c;
     cad_long = 1;
@@ -120,7 +120,7 @@ int start(FILE *fp, tokenptr *tokp) {
 
     if (pr_idx > -1) {
       // printf("P.R: %c\n", c);
-      token t = crear_token_pr((pal_res)pr_idx);
+      token t = crear_token_pr((pal_res)pr_idx, linea_actual);
       add_token(tokp, t);
       printf("%s\n", forman_tok = formatear_token(&t, 0));
       free(forman_tok);
@@ -129,7 +129,7 @@ int start(FILE *fp, tokenptr *tokp) {
 
     // CARÁCTER DESCONOCIDO - ERROR
     char lexema[2] = {c, '\0'};
-    manejar_error_lexico(ERR_UNKNOWN_TOKEN, linea_actual, lexema);
+    report_error(ERROR_LEXICO, 103, linea_actual, lexema);
     return ERR;
   }
 }
@@ -166,7 +166,7 @@ int e_2(FILE *fp, tokenptr *tokp) {
     // ERROR: float mal formado "123."
     char lexema[50];
     snprintf(lexema, 50, "%d.", valor);
-    manejar_error_lexico(ERR_FLOAT_MALFORMED, linea_actual, lexema);
+    report_error(ERROR_LEXICO, 100, linea_actual, lexema);
     return ERR;
   }
 }
@@ -203,7 +203,7 @@ int e_4(FILE *fp, tokenptr *tokp) {
     return e_13(tokp);
   } else if (c == EOF) {
     // ERROR: cadena no cerrada
-    manejar_error_lexico(ERR_STRING_UNCLOSED, linea_actual, cadena);
+    report_error(ERROR_LEXICO, 104, linea_actual, cadena);
     return ERR;
   } else {
     cadena[cad_long] = c;
@@ -233,7 +233,7 @@ int e_5(FILE *fp, tokenptr *tokp) {
     // Verificar si el identificador es válido
     if (isdigit(cadena[0])) {
       // ERROR: identificador empieza con dígito
-      manejar_error_lexico(ERR_IDENTIFIER_INVALID, linea_actual, cadena);
+      report_error(ERROR_LEXICO, 102, linea_actual, cadena);
     }
 
     int pr_idx = es_pal_reserv(cadena);
@@ -286,7 +286,7 @@ int e_8(FILE *fp, tokenptr *tokp) {
 int e_11(tokenptr *tokp) {
   // printf("int: %d\n", valor);
   char *forman_tok;
-  token t = crear_token_int(valor);
+  token t = crear_token_int(valor, linea_actual);
   add_token(tokp, t);
   forman_tok = formatear_token(&t, 0);
   printf("%s\n", forman_tok);
@@ -299,7 +299,7 @@ int e_12(tokenptr *tokp) {
   char *forman_tok;
   valorf = (float)valor / decim;
   // printf("float: %g\n", valorf);
-  token t = crear_token_float(valorf);
+  token t = crear_token_float(valorf, linea_actual);
   add_token(tokp, t);
   forman_tok = formatear_token(&t, 0);
   printf("%s\n", forman_tok);
@@ -327,7 +327,7 @@ int e_14(tokenptr *tokp) {
   // printf("PR: %s\n", cadena);
   int pr_index = es_pal_reserv(cadena);
   if (pr_index >= 0) {
-    token t = crear_token_pr((pal_res)pr_index);
+    token t = crear_token_pr((pal_res)pr_index, linea_actual);
     add_token(tokp, t);
     forman_tok = formatear_token(&t, 0);
     printf("%s\n", forman_tok);
@@ -355,7 +355,7 @@ int e_14_id(tokenptr *tokp) {
 int e_15(tokenptr *tokp) {
   char *forman_tok;
   //   printf("PR: !\n");
-  token t = crear_token_pr(NOT_T);
+  token t = crear_token_pr(NOT_T, linea_actual);
   add_token(tokp, t);
   forman_tok = formatear_token(&t, 0);
   printf("%s\n", forman_tok);
@@ -366,7 +366,7 @@ int e_15(tokenptr *tokp) {
 int e_16(tokenptr *tokp) {
   char *forman_tok;
   // printf("PR: !=\n");
-  token t = crear_token_pr(COMPEQ);
+  token t = crear_token_pr(COMPEQ, linea_actual);
   add_token(tokp, t);
   forman_tok = formatear_token(&t, 0);
   printf("%s\n", forman_tok);
@@ -377,7 +377,7 @@ int e_16(tokenptr *tokp) {
 int e_17(tokenptr *tokp) {
   char *forman_tok;
   //  printf("PR: +\n");
-  token t = crear_token_pr(SUM);
+  token t = crear_token_pr(SUM, linea_actual);
   add_token(tokp, t);
   forman_tok = formatear_token(&t, 0);
   printf("%s\n", forman_tok);
@@ -388,7 +388,7 @@ int e_17(tokenptr *tokp) {
 int e_18(tokenptr *tokp) {
   char *forman_tok;
   // printf("PR: ++\n");
-  token t = crear_token_pr(AUTINCR);
+  token t = crear_token_pr(AUTINCR, linea_actual);
   add_token(tokp, t);
   forman_tok = formatear_token(&t, 0);
   printf("%s\n", forman_tok);
@@ -399,7 +399,7 @@ int e_18(tokenptr *tokp) {
 int e_19(tokenptr *tokp) {
   //  printf("PR: =\n");
   char *forman_tok;
-  token t = crear_token_pr(EQ);
+  token t = crear_token_pr(EQ, linea_actual);
   add_token(tokp, t);
   forman_tok = formatear_token(&t, 0);
   printf("%s\n", forman_tok);
@@ -410,7 +410,7 @@ int e_19(tokenptr *tokp) {
 int e_20(tokenptr *tokp) {
   char *forman_tok;
   //  printf("PR: ==\n");
-  token t = crear_token_pr(COMPEQ);
+  token t = crear_token_pr(COMPEQ, linea_actual);
   add_token(tokp, t);
   forman_tok = formatear_token(&t, 0);
   printf("%s\n", forman_tok);
@@ -429,7 +429,7 @@ int e_c1(FILE *fp) {
   } else {
     ungetc(c, fp);
     char lexema[2] = "/";
-    manejar_error_lexico(ERR_UNKNOWN_TOKEN, linea_actual, lexema);
+    report_error(ERROR_LEXICO, 103, linea_actual, lexema);
     return ERR;
   }
 }
@@ -443,7 +443,7 @@ int e_c2(FILE *fp) {
     return e_c3(fp);
   } else if (c == EOF) {
     // ERROR: comentario no cerrado
-    manejar_error_lexico(ERR_COMMENT_UNCLOSED, linea_actual, "/*");
+    report_error(ERROR_LEXICO, 106, linea_actual, "/*");
     return ERR;
   } else {
     return e_c2(fp);
@@ -459,7 +459,7 @@ int e_c3(FILE *fp) {
     return e_cFIN();
   } else if (c == EOF) {
     // ERROR: comentario no cerrado
-    manejar_error_lexico(ERR_COMMENT_UNCLOSED, linea_actual, "/*");
+    report_error(ERROR_LEXICO, 106, linea_actual, "/*");
     return ERR;
   } else {
     return e_c2(fp);
@@ -474,7 +474,7 @@ int e_cFIN() {
 tokenptr *procesar_fichero(FILE *fp) {
   tokenptr *tokens = malloc(sizeof(tokenptr));
   if (!tokens) {
-    manejar_error_lexico(ERR_MEMORY, linea_actual, "crear tokenptr");
+    report_error(ERROR_LEXICO, 107, linea_actual, "crear tokenptr");
   }
 
   tokens->ptr = NULL;
@@ -496,45 +496,3 @@ tokenptr *procesar_fichero(FILE *fp) {
   printf("\n=== Total de tokens: %d ===\n", tokens->size);
   return tokens;
 }
-/*int main(int argc, char const *argv[])
-
-
-{
-        tokenptr* tokens= malloc(sizeof(tokenptr));
-        if(!tokens){return -1;}
-    tokens->ptr = NULL;
-    tokens->size = 0;
-
-
-
-    if(argc!=3){
-        fprintf(stderr,"USAGE: $%s [IN_FILE] [OUT_FILE]\n",argv[0]);
-        exit(ERR);
-    }
-
-    FILE* fp=fopen(argv[1],"r");
-    if(!fp){
-        fprintf(stderr,"Error al abrir FILE:%s\n",argv[1]);
-        exit(ERR);
-    }
-
-    char next_c;
-    while((next_c=getc(fp))!=EOF){
-        ungetc(next_c,fp);
-        start(fp,tokens);
-    }
-
-    fclose(fp);
-
-    // Mostrar resumen
-    printf("\n=== Total de tokens: %d ===\n",tokens->size);
-
-    // Liberar memoria
-    for(int i = 0; i < tokens->size; i++) {
-        if(tokens->ptr[i].type == TYPESTR && tokens->ptr[i].id.cadena) {
-            free(tokens->ptr[i].id.cadena);
-        }
-    }
-
-    return 0;
-}*/

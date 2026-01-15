@@ -5,52 +5,58 @@
 #include <stdlib.h>
 #include <string.h>
 
-token crear_token_pr(pal_res pr) {
+token crear_token_pr(pal_res pr, int linea) {
   token t;
   t.id = pr;
   t.atrib.valor = 0;
+  t.linea = linea;
   return t;
 }
 
-token crear_token_id(char *str, int hash, int linea_actual) {
+token crear_token_id(char *str, int hash, int linea) {
   token t;
   t.id = ID;
   t.atrib.cadena = strdup(str);
   if (!t.atrib.cadena) {
-    manejar_error_lexico(ERR_MEMORY, linea_actual, str);
+    fprintf(stderr, "error al crear_token_id");
   }
   t.hash = hash;
+  t.linea = linea;
   return t;
 }
 
-token crear_token_int(int val) {
+token crear_token_int(int val, int linea) {
   token t;
   t.id = INT_L;
   t.atrib.valor = val;
+  t.linea = linea;
   return t;
 }
 
-token crear_token_nl() {
+token crear_token_nl(int linea) {
   token t;
   t.id = NL;
   t.atrib.valor = 0;
+  t.linea = linea;
   return t;
 }
 
-token crear_token_float(float val) {
+token crear_token_float(float val, int linea) {
   token t;
   t.id = FLOAT_L;
   t.atrib.valor = val;
+  t.linea = linea;
   return t;
 }
 
-token crear_token_string(char *str, int linea_actual) {
+token crear_token_string(char *str, int linea) {
   token t;
   t.id = STR_L;
   t.atrib.cadena = strdup(str);
   if (!t.atrib.cadena) {
-    manejar_error_lexico(ERR_MEMORY, linea_actual, str);
+    fprintf(stderr, "error al crear_token_string");
   }
+  t.linea = linea;
   return t;
 }
 

@@ -41,6 +41,7 @@ typedef struct token {
   pal_res id;
   atributo atrib;
   int hash;
+  int linea;
 } token;
 
 typedef struct tokenptr {
@@ -60,9 +61,9 @@ void add_token(tokenptr *tokp, token t);
 int es_token_pr(token *t);
 int es_token_literal(token *t);
 int es_token_id(token *t);
-token crear_token_pr(pal_res pr);
+token crear_token_pr(pal_res pr, int linea);
 token crear_token_id(char *str, int hash, int lin_err);
-token crear_token_int(int val);
-token crear_token_float(float val);
+token crear_token_int(int val, int linea);
+token crear_token_float(float val, int linea);
 token crear_token_string(char *str, int lin_err);
-token crear_token_nl();
+token crear_token_nl(int linea);
