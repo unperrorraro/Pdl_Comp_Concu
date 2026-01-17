@@ -32,8 +32,6 @@ typedef struct {
 // int parse_program(tokenptr *tokens, tabla **symbol_table, SyntaxError
 // **errors,
 //   int *error_count, const char *trace_filename);
-int parse_program(tokenptr *tokens, tabla **symbol_table,
-                  const char *trace_filename);
 
 void init_parser(tokenptr *tokens);
 token *get_current_token();
@@ -43,34 +41,18 @@ void report_syntax_error(SyntaxErrorType error_type, const char *message,
                          token *t);
 
 // Funciones de análisis sintáctico
+
+int parse_program(tokenptr *tokens, tabla **symbol_table,
+                  const char *trace_filename);
 int program(token **tokens);
-int declaration_list();
-int declaration();
-int var_declaration();
-int fun_declaration();
-int type_specifier(token *type_token);
-int params();
-int param_list();
-int param();
-int compound_stmt();
-int local_declarations();
-int statement_list();
-int statement();
-int expression_stmt();
-int selection_stmt();
-int iteration_stmt();
-int return_stmt();
-int write_stmt();
-int expression();
-int simple_expression();
-int additive_expression();
-int term();
-int factor();
-int call();
-int args();
-int arg_list();
-int sentenciaydeclaration_list(token **tokens, int is_in_func, int nivel);
+int sentenciadecl_list(token **tokens, int is_in_func, int nivel);
+int cuerpo_func(token **tokens, int is_in_func);
+int sentencia_in_func(token **tokens, int is_in_func);
+int sentencia(token **tokens, int is_in_func, int nivel);
 int expresion(token **tokens);
+int factor(token **tokens);
+int expresion_resto(token **tokens);
+int sentenciaydeclaration_list(token **tokens, int is_in_func, int nivel);
 int es_factor(token **tokens);
 // Variables globales del parser
 extern tokenptr *parser_tokens;

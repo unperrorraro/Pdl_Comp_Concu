@@ -14,7 +14,7 @@ float valorf;
 int cad_capacidad;
 int cad_long;
 int hash_ID;
-int linea_actual = 0; // Contador de líneas para errores
+int linea_actual = 1; // Contador de líneas para errores
 
 const char *tokens[] = {
     [NOT_T] = "!",        [PARINI] = "(",   [PARFIN] = ")",
