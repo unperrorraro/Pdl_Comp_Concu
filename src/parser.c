@@ -842,7 +842,7 @@ int es_factor(token **tokens) {
   if (es_token_pr(tok) && tok->id == NOT_T) {
     trace_production(52); // Factor -> ! ID
 
-    vast_add_node("Factor", "++ID", tok->linea);
+    vast_add_node("Factor", "! ID", tok->linea);
     vast_start_children("Factor");
 
     tok = ++(*tokens);
