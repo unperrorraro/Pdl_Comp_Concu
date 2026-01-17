@@ -1,14 +1,5 @@
-
-
-Terminales = { let function int float boolean string void if else while do return  write read ( ) { } ; , = + ++  ==  ID NUMERO CADENA Lambda EOF }
-NoTerminales = { Programa, SentenciayDeclaracionLista, Declaracion, VarDeclaracion,FunDeclaracion, TipoVar, TipoFunc, Parametros, ListaParametros,
-  ListaParametrosResto, Parametro, CuerpoFunc,
-  SentenciayDeclaracionInFuncLista, Sentencia, SentenciaInFunc,
-  Sentencia-aux, SentenciaSeleccion, SentenciaSeleccionInFunc,
-  SentenciaIteracion, SentenciaIteracionInFunc,
-  SentenciaRetorno, SentenciaEscribir,SentenciaLeer, SentenciaLlamada,
-  ExpresionSentencia, Expresion, ExpresionSimple, ExpresionAditiva,
-  Factor, Llamada, Argumentos }
+Terminales = { let function int float boolean string void if else while do return  write read ( ) { } ; , = + ++  ==  ID NUMERO CADENA Lambda EOF ! }
+NoTerminales = { Programa, SentenciayDeclaracionLista, Declaracion, VarDeclaracion,FunDeclaracion, TipoVar, TipoFunc, Parametros, ListaParametros, ListaParametrosResto, Parametro, CuerpoFunc, SentenciayDeclaracionInFuncLista, Sentencia,SentenciaInFunc,  SentenciaSeleccion, SentenciaSeleccionInFunc,  SentenciaIteracion, SentenciaIteracionInFunc, SentenciaRetorno, SentenciaEscribir,SentenciaLeer, SentenciaLlamada, ExpresionSentencia, Expresion, ExpresionSimple, ExpresionAditiva,Operador,Parametro-aux, Factor, Llamada, Argumentos }
 
 Axioma = Programa
 
@@ -19,16 +10,11 @@ Programa ->SentenciayDeclaracionLista
 
 SentenciayDeclaracionLista -> Declaracion SentenciayDeclaracionLista
 SentenciayDeclaracionLista -> Sentencia SentenciayDeclaracionLista
-
-SentenciayDeclaracionLista -> Declaracion 
-SentenciayDeclaracionLista -> Sentencia 
-
-
-
-
+(SentenciayDeclaracionLista -> Lambda)
 
 Declaracion ->  VarDeclaracion
 Declaracion ->  FunDeclaracion
+
 
 
 
@@ -54,29 +40,44 @@ TipoFunc -> void
 Parametros -> void
 Parametros -> Parametro-aux
 
-Parametro-aux -> Parametro , Parametro-aux
-Parametro-aux -> Parametro
+Parametro-aux -> Parametro  Parametro-auxResto
+Parametro-auxResto -> ,Parametro  Parametro-auxResto
+Parametro-auxResto -> lambda
 Parametro -> TipoVar ID
 
 
-CuerpoFunc -> SentenciayDeclaracionInFuncLista 
 
 
-SentenciayDeclaracionInFuncLista -> VarDeclaracion SentenciayDeclaracionInFuncLista
-SentenciayDeclaracionInFuncLista -> SentenciaInFunc SentenciayDeclaracionInFuncLista
 
-SentenciayDeclaracionInFuncLista -> SentenciaInFunc 
-SentenciayDeclaracionInFuncLista -> VarDeclaracion 
+CuerpoFunc -> VarDeclaracion (CuerpoFunc)
+CuerpoFunc -> SentenciaInFunc (CuerpoFunc)
 
-SentenciaInFunc -> Sentencia
+
+CuerpoFunc -> lambda
+
+
+
+SentenciaInFunc -> SentenciaSeleccionInFunc
+SentenciaInFunc ->SentenciaIteracionInFunc
+
 SentenciaInFunc -> SentenciaRetorno
+SentenciaInFunc -> ExpresionSentencia
+SentenciaInFunc -> SentenciaEscribir  
+SentenciaInFunc -> SentenciaLeer 
 
 
 
 SentenciaSeleccion -> if ( Expresion ) { SentenciayDeclaracionLista }
-
 SentenciaIteracion -> do { SentenciayDeclaracionLista } while ( Expresion ) ;
 SentenciaIteracion -> while ( Expresion ) { SentenciayDeclaracionLista }
+
+SentenciaSeleccionInFunc -> if ( Expresion ) { CuerpoFunc }
+SentenciaIteracionInFunc -> do { CuerpoFunc } while ( Expresion ) ;
+SentenciaIteracionInFunc -> while ( Expresion ) { CuerpoFunc }
+
+
+
+
 SentenciaLeer -> read ID;
 SentenciaEscribir -> write Expresion ;
 ExpresionSentencia -> Expresion ;
@@ -87,16 +88,22 @@ SentenciaRetorno -> return Expresion ;
 
 
 Expresion -> ( Expresion )
-Expresion ->  Expresion Operador Factor
-Expresion -> Factor
+
+Expresion -> Factor ExpresionResto
+ExpresionResto -> Operador Factor ExpresionResto
+ExpresionResto->lambda
+
+
+
 
 Operador -> +
 Operador -> =
 Operador -> ==
-Operador -> !
 
 
 
+
+Factor ->! ID
 Factor -> ID ++
 Factor -> ++ ID 
 Factor -> ID
@@ -104,6 +111,9 @@ Factor -> ID ( Argumentos )
 Factor -> NUMERO
 Factor -> CADENA
 
+Argumentos -> Expresion ArgumentosResto
+ArgumentosResto -> , Expresion ArgumentosResto
 
-Argumentos -> Expresion 
-Argumentos -> Argumentos , Expresion 
+
+}
+
